@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Orchestrator.  python run.py check | all | <stage> [--budget-hours H]
+Every stage is resumable (jobs table) so killed / time-limited runs continue where they stopped."""
+import argparse, json, sys
+from gem import build, analyze, scan
+from gem.config import DATA, key
+from gem.db import DB
+from gem.http import Client
+from gem.util import Budget, log, o2d, d2o
+from gem.collectors import cmc, coingecko, llama, exchanges, extras, onchain
+
+STAGES = ["snapshots", "prices", "gecko", "llama", "exchanges", "regime", "entries", "github", "goplus", "trends", "santiment",
+          "bigquery", "dune", "features", "report", "scan"]
+
+
+def run_stage(name, db, cl, bud, args):
+    f = {"snapshots": cmc.run_snapshots, "prices": cmc.run_prices, "gecko": coingecko.run_gecko, "llama": llama.run_llama,
+         "exchanges": exchanges.run_exchanges, "regime": extras.run_regime, "entries": lambda d, c, b: build.stage_entries(d),
+         "github": extras.run_github, "goplus": extras.run_goplus, "trends": extras.run_trends, "santiment": extras.run_santiment,
+         "bigquery": lambda d, c, b: onchain.run_bigquery(d, c, b, force=args.force_bq), "dune": onchain.run_dune,
+         "features": lambda d, c, b: build.stage_features(d), "report": lambda d, c, b: (analyze.report(d), True)[1],
+         "scan": lambda d, c, b: (scan.run_scan(d), True)[1]}[name]
+    log("=== stage", name)
+    try:
+        ok = f(db, cl, bud)
+    except Exception as e:  # keep going: one broken source must not kill the study
+        log("STAGE FAILED", name, repr(e)[:300]); ok = None
+    db.commit()
+    return ok
+
+
+def check(db, cl):
+    tests = [("CMC listings snapshot", lambda: len(cmc.fetch_snapshot(cl, d2o("2017-12-31")))),
+             ("CMC coin history (BTC)", lambda: len(cmc.fetch_history(cl, 1, d2o("2020-01-01"), d2o("2020-02-01")))),
+             ("CryptoCompare histoday", lambda: len(cl.get("https://min-api.cryptocompare.com/data/v2/histoday", params=dict(fsym="BTC", tsym="USD", limit=5)) or {})),
+             ("CoinGecko list", lambda: len(cl.get(coingecko._base()[0] + "/coins/list", headers=coingecko._base()[1]) or [])),
+             ("DefiLlama protocols", lambda: len(cl.get("https://api.llama.fi/protocols") or [])),
+             ("DefiLlama fees", lambda: len((cl.get("https://api.llama.fi/summary/fees/uniswap-v3", params=dict(dataType="dailyFees")) or {}).get("totalDataChart", []))),
+             ("Binance exchangeInfo", lambda: len((cl.get("https://api.binance.com/api/v3/exchangeInfo") or {}).get("symbols", []))),
+             ("Binance futures", lambda: len((cl.get("https://fapi.binance.com/fapi/v1/exchangeInfo") or {}).get("symbols", []))),
+             ("OKX instruments", lambda: len((cl.get("https://www.okx.com/api/v5/public/instruments", params=dict(instType="SPOT")) or {}).get("data", []))),
+             ("Bybit instruments", lambda: len(((cl.get("https://api.bybit.com/v5/market/instruments-info", params=dict(category="linear")) or {}).get("result") or {}).get("list", []))),
+             ("Upbit markets", lambda: len(cl.get("https://api.upbit.com/v1/market/all") or [])),
+             ("Coinbase products", lambda: len(cl.get("https://api.exchange.coinbase.com/products") or [])),
+             ("Fear&Greed", lambda: len((cl.get("https://api.alternative.me/fng/", params=dict(limit=5)) or {}).get("data", []))),
+             ("CoinMetrics community", lambda: len((cl.get("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics", params=dict(assets="btc", metrics="AdrActCnt", page_size=5)) or {}).get("data", []))),
+             ("GitHub API", lambda: len(cl.get("https://api.github.com/repos/bitcoin/bitcoin") or {})),
+             ("GoPlus", lambda: len(cl.get("https://api.gopluslabs.io/api/v1/token_security/1", params=dict(contract_addresses="0xdac17f958d2ee523a2206206994597c13d831ec7")) or {}))]
+    bad = 0
+    for name, fn in tests:
+        try:
+            n = fn()
+        except Exception as e:
+            n, bad = 0, bad + 1; print("FAIL", name, repr(e)[:100]); continue
+        print(("OK  " if n else "FAIL"), name, n); bad += (not n)
+    print("keys present:", {k: bool(key(k)) for k in ("COINGECKO_API_KEY", "CRYPTOCOMPARE_API_KEY", "GITHUB_TOKEN", "GH_PAT", "DUNE_API_KEY", "GCP_SA_JSON", "SANTIMENT_API_KEY")})
+    print("Send me the FAIL lines and I will adapt the collector.")
+
+
+def dune_values(db):
+    ch = {"ethereum": "ethereum", "binance-smart-chain": "bnb", "polygon-pos": "polygon", "arbitrum-one": "arbitrum", "base": "base",
+          "optimistic-ethereum": "optimism", "avalanche": "avalanche_c"}
+    rows = []
+    for cid, t0, meta in db.q("select e.cid,e.t0,g.meta from entries e join gecko g on g.cid=e.cid where g.meta is not null"):
+        for c, a in ((json.loads(meta) or {}).get("platforms") or {}).items():
+            if c in ch and a and a.startswith("0x") and len(a) == 42:
+                rows.append("(%d, '%s', %s, DATE '%s')" % (cid, ch[c], a, o2d(t0))); break
+    print(",\n".join(rows))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("stage", help="check | all | dune-values | one of: " + ", ".join(STAGES))
+    ap.add_argument("--budget-hours", type=float, default=None)
+    ap.add_argument("--force-bq", action="store_true")
+    ap.add_argument("--from-stage", default=None)
+    a = ap.parse_args()
+    db = DB(); cl = Client(db); bud = Budget(a.budget_hours)
+    if a.stage == "check":
+        return check(db, cl)
+    if a.stage == "dune-values":
+        return dune_values(db)
+    todo = STAGES if a.stage == "all" else [a.stage]
+    if a.from_stage:
+        todo = STAGES[STAGES.index(a.from_stage):]
+    for s in todo:
+        ok = run_stage(s, db, cl, bud, a)
+        if ok is False:
+            log("time budget reached in stage", s, "- rerun to continue"); return
+    if a.stage == "all":
+        (DATA / "COMPLETE").write_text("done")
+        log("ALL STAGES COMPLETE")
+
+
+if __name__ == "__main__":
+    main()

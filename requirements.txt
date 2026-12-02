@@ -1,0 +1,4 @@
+requests>=2.31
+# optional extras (skipped automatically when missing):
+# pytrends>=4.9          # Google Trends feature
+# google-cloud-bigquery>=3.20   # historical Ethereum token holders (BigQuery free tier)

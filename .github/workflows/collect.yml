@@ -1,0 +1,67 @@
+name: collect
+# Long resumable job: each run works ~5h, saves data/ to the Actions cache, commits reports/, then re-triggers itself
+# until data/COMPLETE exists. Start it once from the Actions tab (Run workflow). A daily cron acts as keep-alive.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: gem-run
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytrends google-cloud-bigquery
+      - uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: gem-data-none-${{ github.run_id }}
+          restore-keys: gem-data-
+      - name: Offline self-test (logic only)
+        run: python tests/selftest.py > /dev/null
+      - name: Endpoint check
+        run: python run.py check || true
+        env: &keys
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          CRYPTOCOMPARE_API_KEY: ${{ secrets.CRYPTOCOMPARE_API_KEY }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DUNE_API_KEY: ${{ secrets.DUNE_API_KEY }}
+          DUNE_QUERY_IDS: ${{ secrets.DUNE_QUERY_IDS }}
+          GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
+          SANTIMENT_API_KEY: ${{ secrets.SANTIMENT_API_KEY }}
+      - name: Run pipeline
+        run: python run.py all --budget-hours 5.0
+        env: *keys
+      - name: Save data cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: gem-data-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-${{ github.run_id }}
+          path: reports
+      - name: Commit reports
+        if: always()
+        run: |
+          git config user.name "gem-bot"; git config user.email "gem-bot@users.noreply.github.com"
+          git add reports && git commit -m "reports $(date -u +%F-%H%M)" || true
+          git pull --rebase || true; git push || true
+      - name: Continue until complete
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f data/COMPLETE ]; then gh workflow run collect.yml; else echo "complete"; fi
