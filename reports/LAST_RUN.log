@@ -1,0 +1,143 @@
+11:06:33 HTTP 401 min-api.cryptocompare.com retry in 3
+11:06:36 HTTP 401 min-api.cryptocompare.com retry in 6
+11:06:42 HTTP 401 min-api.cryptocompare.com retry in 12
+11:06:54 HTTP 401 min-api.cryptocompare.com retry in 24
+11:07:18 HTTP 401 min-api.cryptocompare.com retry in 48
+11:08:06 HTTP 401 min-api.cryptocompare.com retry in 96
+11:09:42 giving up https://min-api.cryptocompare.com/data/v2/histoday
+11:09:43 HTTP 451 api.binance.com retry in 3
+11:09:46 HTTP 451 api.binance.com retry in 6
+11:09:52 HTTP 451 api.binance.com retry in 12
+11:10:04 HTTP 451 api.binance.com retry in 24
+11:10:28 HTTP 451 api.binance.com retry in 48
+11:11:16 HTTP 451 api.binance.com retry in 96
+11:12:52 giving up https://api.binance.com/api/v3/exchangeInfo
+11:12:52 HTTP 451 fapi.binance.com retry in 3
+11:12:55 HTTP 451 fapi.binance.com retry in 6
+11:13:01 HTTP 451 fapi.binance.com retry in 12
+11:13:13 HTTP 451 fapi.binance.com retry in 24
+11:13:38 HTTP 451 fapi.binance.com retry in 48
+11:14:26 HTTP 451 fapi.binance.com retry in 96
+11:16:02 giving up https://fapi.binance.com/fapi/v1/exchangeInfo
+11:16:02 HTTP 403 api.bybit.com retry in 3
+11:16:05 HTTP 403 api.bybit.com retry in 6
+11:16:11 HTTP 403 api.bybit.com retry in 12
+11:16:23 HTTP 403 api.bybit.com retry in 24
+11:16:47 HTTP 403 api.bybit.com retry in 48
+11:17:35 HTTP 403 api.bybit.com retry in 96
+11:19:11 giving up https://api.bybit.com/v5/market/instruments-info
+11:19:13 === stage snapshots
+11:19:17 snapshot 2013-05-12 14
+11:19:25 snapshot 2013-06-09 20
+11:19:32 snapshot 2013-07-07 40
+11:19:39 snapshot 2013-08-04 50
+11:19:46 snapshot 2013-09-01 49
+11:19:53 snapshot 2013-09-29 36
+11:20:01 snapshot 2013-10-27 32
+11:20:08 snapshot 2013-11-24 36
+11:20:15 snapshot 2013-12-22 60
+11:20:22 snapshot 2014-01-19 76
+11:20:29 snapshot 2014-02-16 108
+11:20:37 snapshot 2014-03-16 165
+11:20:47 snapshot 2014-04-13 209
+11:20:57 snapshot 2014-05-11 263
+11:21:08 snapshot 2014-06-08 310
+11:21:19 snapshot 2014-07-06 344
+11:21:30 snapshot 2014-08-03 395
+11:21:41 snapshot 2014-08-31 443
+11:21:56 snapshot 2014-09-28 467
+11:22:10 snapshot 2014-10-26 514
+11:22:25 snapshot 2014-11-23 526
+11:22:39 snapshot 2014-12-21 527
+11:22:53 snapshot 2015-01-18 500
+11:23:08 snapshot 2015-02-15 532
+11:23:22 snapshot 2015-03-15 534
+11:23:37 snapshot 2015-04-12 550
+11:23:51 snapshot 2015-05-10 551
+11:24:05 snapshot 2015-06-07 560
+11:24:20 snapshot 2015-07-05 561
+11:24:34 snapshot 2015-08-02 572
+11:24:49 snapshot 2015-08-30 568
+11:25:04 snapshot 2015-09-27 603
+11:25:19 snapshot 2015-10-25 584
+11:25:34 snapshot 2015-11-22 563
+11:25:48 snapshot 2015-12-20 571
+11:26:02 snapshot 2016-01-17 471
+11:26:17 snapshot 2016-02-14 512
+11:26:31 snapshot 2016-03-13 529
+11:26:46 snapshot 2016-04-10 572
+11:27:00 snapshot 2016-05-08 594
+11:27:16 snapshot 2016-06-05 611
+11:27:32 snapshot 2016-07-03 600
+11:27:50 snapshot 2016-07-31 611
+11:28:08 snapshot 2016-08-28 630
+11:28:26 snapshot 2016-09-25 658
+11:28:44 snapshot 2016-10-23 642
+11:29:02 snapshot 2016-11-20 637
+11:29:20 snapshot 2016-12-18 639
+11:29:38 snapshot 2017-01-15 660
+11:29:56 snapshot 2017-02-12 691
+11:30:14 snapshot 2017-03-12 699
+11:30:32 snapshot 2017-04-09 737
+11:30:50 snapshot 2017-05-07 782
+11:31:09 snapshot 2017-06-04 831
+11:31:31 snapshot 2017-07-02 887
+11:31:53 snapshot 2017-07-30 985
+11:32:11 snapshot 2017-08-27 1000
+11:32:29 snapshot 2017-09-24 1000
+11:32:47 snapshot 2017-10-22 1000
+11:33:05 snapshot 2017-11-19 1000
+11:33:23 snapshot 2017-12-17 1000
+11:33:41 snapshot 2018-01-14 1000
+11:33:59 snapshot 2018-02-11 1000
+11:34:17 snapshot 2018-03-11 1000
+11:34:35 snapshot 2018-04-08 1000
+11:34:53 snapshot 2018-05-06 1000
+11:35:11 snapshot 2018-06-03 1000
+11:35:29 snapshot 2018-07-01 1000
+11:35:47 snapshot 2018-07-29 1000
+11:36:05 snapshot 2018-08-26 1000
+11:36:23 snapshot 2018-09-23 1000
+11:36:41 snapshot 2018-10-21 1000
+11:36:59 snapshot 2018-11-18 1000
+11:37:17 snapshot 2018-12-16 1000
+11:37:35 snapshot 2019-01-13 1000
+11:37:53 snapshot 2019-02-10 1000
+11:38:11 snapshot 2019-03-10 1000
+11:38:29 snapshot 2019-04-07 1000
+11:38:47 snapshot 2019-05-05 1000
+11:39:05 snapshot 2019-06-02 1000
+11:39:23 snapshot 2019-06-30 1000
+11:39:41 snapshot 2019-07-28 1000
+11:39:59 snapshot 2019-08-25 1000
+11:40:18 snapshot 2019-09-22 1000
+11:40:36 snapshot 2019-10-20 1000
+11:40:54 snapshot 2019-11-17 1000
+11:41:12 snapshot 2019-12-15 1000
+11:41:30 snapshot 2020-01-12 1000
+11:41:48 snapshot 2020-02-09 1000
+11:42:06 snapshot 2020-03-08 1000
+11:42:24 snapshot 2020-04-05 1000
+11:42:42 snapshot 2020-05-03 999
+11:43:00 snapshot 2020-05-31 999
+11:43:18 snapshot 2020-06-28 1000
+11:43:36 snapshot 2020-07-26 1000
+11:43:54 snapshot 2020-08-23 1000
+11:44:12 snapshot 2020-09-20 1000
+11:44:30 snapshot 2020-10-18 1000
+11:44:48 snapshot 2020-11-15 1000
+11:45:06 snapshot 2020-12-13 1000
+11:45:24 snapshot 2021-01-10 1000
+11:45:42 snapshot 2021-02-07 1000
+11:46:00 snapshot 2021-03-07 1000
+11:46:18 snapshot 2021-04-04 1000
+11:46:36 snapshot 2021-05-02 1000
+11:46:54 snapshot 2021-05-30 999
+11:47:12 snapshot 2021-06-27 1000
+11:47:30 snapshot 2021-07-25 1000
+11:47:48 snapshot 2021-08-22 999
+11:48:06 snapshot 2021-09-19 1000
+11:48:24 snapshot 2021-10-17 999
+11:48:42 snapshot 2021-11-14 999
+11:49:00 snapshot 2021-12-12 999
+11:49:13 time budget reached in stage snapshots - rerun to continue
