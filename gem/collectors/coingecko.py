@@ -29,7 +29,7 @@ def run_gecko(db, cl, budget):
         gid = by_key.get(((sym or "").lower(), norm(name))) or (slug if slug in by_id else None)
         db.x("insert or ignore into gecko values(?,?,?)", (cid, gid, None))
     db.commit()
-    todo = db.q("select g.cid, g.gid from gecko g join coins c on c.cid=g.cid where g.gid is not null and g.meta is null order by c.best_rank")
+    todo = db.q("select g.cid, g.gid from gecko g join entries e on e.cid=g.cid join coins c on c.cid=g.cid where g.gid is not null and g.meta is null order by c.best_rank")
     fails = 0
     for n, (cid, gid) in enumerate(todo):
         if budget.over():

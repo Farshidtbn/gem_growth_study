@@ -3,6 +3,10 @@ name: collect
 # until data/COMPLETE exists. Start it once from the Actions tab (Run workflow). A daily cron acts as keep-alive.
 on:
   workflow_dispatch:
+    inputs:
+      budget:
+        description: "hours of work in this run (type 0.5 for a quick test run)"
+        default: "5.0"
   schedule:
     - cron: "0 3 * * *"
 permissions:
@@ -40,7 +44,7 @@ jobs:
           GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
           SANTIMENT_API_KEY: ${{ secrets.SANTIMENT_API_KEY }}
       - name: Run pipeline
-        run: python run.py all --budget-hours 5.0
+        run: python run.py all --budget-hours ${{ github.event.inputs.budget || '5.0' }}
         env: *keys
       - name: Save data cache
         if: always()

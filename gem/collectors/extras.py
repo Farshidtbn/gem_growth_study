@@ -73,7 +73,7 @@ CHAIN_ID = {"ethereum": 1, "binance-smart-chain": 56, "polygon-pos": 137, "arbit
 
 def run_goplus(db, cl, budget):
     """Current contract-risk flags (honeypot, mint, tax, owner...). Leaky for history, valid for the live scanner."""
-    for cid, meta in db.q("select cid, meta from gecko where meta is not null"):
+    for cid, meta in db.q("select g.cid, g.meta from gecko g join entries e on e.cid=g.cid where g.meta is not null"):
         if db.done("goplus", cid):
             continue
         if budget.over():
@@ -95,6 +95,9 @@ def run_goplus(db, cl, budget):
 
 def run_trends(db, cl, budget):
     """Google Trends search interest in the 90d before t0 (optional: pip install pytrends; flaky/rate-limited)."""
+    from ..config import key as _k
+    if _k("ENABLE_TRENDS") != "1":
+        log("trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)"); return True
     try:
         from pytrends.request import TrendReq
     except ImportError:

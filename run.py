@@ -9,7 +9,7 @@ from gem.http import Client
 from gem.util import Budget, log, o2d, d2o
 from gem.collectors import cmc, coingecko, llama, exchanges, extras, onchain
 
-STAGES = ["snapshots", "prices", "gecko", "llama", "exchanges", "regime", "entries", "github", "goplus", "trends", "santiment",
+STAGES = ["snapshots", "prices", "entries", "gecko", "llama", "exchanges", "regime", "github", "goplus", "trends", "santiment",
           "bigquery", "dune", "features", "report", "scan"]
 
 
@@ -75,8 +75,9 @@ def write_progress(db):
         q = lambda sql: db.q(sql)[0][0]
         lines = ["# Progress (%s UTC)\n" % time.strftime("%Y-%m-%d %H:%M"),
                  "| item | count |", "|---|---|",
-                 "| snapshots (weeks done) | %d |" % q("select count(*) from jobs where stage='snap'"),
+                 "| snapshots (weeks done) | %d |" % q("select count(*) from jobs where stage='snap2'"),
                  "| snapshot rows | %d |" % q("select count(*) from snapshots"),
+                 "| avg coins per weekly snapshot | %s |" % (round(q("select count(*)*1.0/max(1,count(distinct day)) from snapshots"), 1)),
                  "| coins seen | %d |" % q("select count(*) from coins"),
                  "| coins with price history done | %d |" % q("select count(*) from jobs where stage='prices'"),
                  "| coins with daily price blobs | %d |" % q("select count(*) from price_blobs"),

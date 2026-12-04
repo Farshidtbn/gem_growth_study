@@ -25,8 +25,8 @@ def _row(it, day):
 
 
 def fetch_snapshot(cl, day):
-    out, ds = [], o2d(day)
-    for start in range(1, 1001, 200):
+    out, ds, start = [], o2d(day), 1
+    while start <= 1000:            # follow the real page size (the API may cap it below 200)
         j = cl.get(HIST, params=dict(convertId=2781, date=ds, limit=200, start=start))
         data = (j or {}).get("data")
         if isinstance(data, dict):
@@ -34,8 +34,7 @@ def fetch_snapshot(cl, day):
         if not data:
             break
         out += [r for r in (_row(it, day) for it in data) if r]
-        if len(data) < 200:
-            break
+        start += len(data)
     return out or fetch_snapshot_html(cl, day)
 
 
@@ -66,13 +65,13 @@ def fetch_snapshot_html(cl, day):
 def run_snapshots(db, cl, budget):
     d, end, fails = d2o(P["start_date"]), today(), 0
     while d <= end:
-        if not db.done("snap", d):
+        if not db.done("snap2", d):
             if budget.over():
                 return False
             rows = fetch_snapshot(cl, d)
             if rows:
                 db.many("insert or replace into snapshots values(?,?,?,?,?,?,?,?,?,?,?,?)", rows)
-                db.mark("snap", d, str(len(rows))); db.commit(); fails = 0
+                db.mark("snap2", d, str(len(rows))); db.commit(); fails = 0
                 if d % 28 == 0:
                     log("snapshot", o2d(d), len(rows))
             else:
