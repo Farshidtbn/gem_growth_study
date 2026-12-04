@@ -64,4 +64,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ ! -f data/COMPLETE ]; then gh workflow run collect.yml; else echo "complete"; fi
+          if [ ! -f data/COMPLETE ]; then gh workflow run collect.yml --repo "${{ github.repository }}" --ref main || echo "re-trigger failed: press Run workflow manually"; else echo "complete"; fi

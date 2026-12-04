@@ -3,7 +3,7 @@
 Every stage is resumable (jobs table) so killed / time-limited runs continue where they stopped."""
 import argparse, json, sys
 from gem import build, analyze, scan
-from gem.config import DATA, key
+from gem.config import DATA, REPORTS, key
 from gem.db import DB
 from gem.http import Client
 from gem.util import Budget, log, o2d, d2o
@@ -68,6 +68,32 @@ def dune_values(db):
     print(",\n".join(rows))
 
 
+def write_progress(db):
+    """reports/PROGRESS.md + reports/LAST_RUN.log: lets you see (and me debug) a run without opening Actions logs."""
+    try:
+        import time
+        q = lambda sql: db.q(sql)[0][0]
+        lines = ["# Progress (%s UTC)\n" % time.strftime("%Y-%m-%d %H:%M"),
+                 "| item | count |", "|---|---|",
+                 "| snapshots (weeks done) | %d |" % q("select count(*) from jobs where stage='snap'"),
+                 "| snapshot rows | %d |" % q("select count(*) from snapshots"),
+                 "| coins seen | %d |" % q("select count(*) from coins"),
+                 "| coins with price history done | %d |" % q("select count(*) from jobs where stage='prices'"),
+                 "| coins with daily price blobs | %d |" % q("select count(*) from price_blobs"),
+                 "| gecko meta fetched | %d |" % q("select count(*) from gecko where meta is not null"),
+                 "| llama coins done | %d |" % q("select count(*) from jobs where stage='llama'"),
+                 "| listings rows | %d |" % q("select count(*) from listings"),
+                 "| entries | %d |" % q("select count(*) from entries"),
+                 "| github done | %d |" % q("select count(*) from jobs where stage='github'"),
+                 "| COMPLETE marker | %s |" % ((DATA / "COMPLETE").exists())]
+        (REPORTS / "PROGRESS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        lg = DATA / "run.log"
+        if lg.exists():
+            (REPORTS / "LAST_RUN.log").write_text("".join(lg.read_text(encoding="utf-8").splitlines(True)[-400:]), encoding="utf-8")
+    except Exception as e:
+        log("progress write failed", repr(e)[:100])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", help="check | all | dune-values | one of: " + ", ".join(STAGES))
@@ -83,13 +109,16 @@ def main():
     todo = STAGES if a.stage == "all" else [a.stage]
     if a.from_stage:
         todo = STAGES[STAGES.index(a.from_stage):]
-    for s in todo:
-        ok = run_stage(s, db, cl, bud, a)
-        if ok is False:
-            log("time budget reached in stage", s, "- rerun to continue"); return
-    if a.stage == "all":
-        (DATA / "COMPLETE").write_text("done")
-        log("ALL STAGES COMPLETE")
+    try:
+        for s in todo:
+            ok = run_stage(s, db, cl, bud, a)
+            if ok is False:
+                log("time budget reached in stage", s, "- rerun to continue"); return
+        if a.stage == "all":
+            (DATA / "COMPLETE").write_text("done")
+            log("ALL STAGES COMPLETE")
+    finally:
+        db.commit(); write_progress(db)
 
 
 if __name__ == "__main__":

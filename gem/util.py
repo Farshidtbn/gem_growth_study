@@ -25,7 +25,14 @@ def today():
 
 
 def log(*a):
-    print(time.strftime("%H:%M:%S"), *a, file=sys.stderr, flush=True)
+    line = time.strftime("%H:%M:%S") + " " + " ".join(str(x) for x in a)
+    print(line, file=sys.stderr, flush=True)
+    try:  # keep a persistent run log (tail is committed to reports/LAST_RUN.log)
+        from .config import DATA
+        with open(DATA / "run.log", "a", encoding="utf-8") as fh:
+            fh.write(line + "\n")
+    except Exception:
+        pass
 
 
 def norm(s):
