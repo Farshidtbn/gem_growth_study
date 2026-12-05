@@ -275,3 +275,66 @@
 12:28:59 === stage scan
 12:29:14 scan candidates: 527
 12:29:14 ALL STAGES COMPLETE
+11:35:50 HTTP 401 min-api.cryptocompare.com retry in 3
+11:35:53 HTTP 401 min-api.cryptocompare.com retry in 6
+11:35:59 HTTP 401 min-api.cryptocompare.com retry in 12
+11:36:11 HTTP 401 min-api.cryptocompare.com retry in 24
+11:36:35 HTTP 401 min-api.cryptocompare.com retry in 48
+11:37:23 HTTP 401 min-api.cryptocompare.com retry in 96
+11:38:59 giving up https://min-api.cryptocompare.com/data/v2/histoday
+11:39:00 HTTP 451 api.binance.com retry in 3
+11:39:03 HTTP 451 api.binance.com retry in 6
+11:39:09 HTTP 451 api.binance.com retry in 12
+11:39:21 HTTP 451 api.binance.com retry in 24
+11:39:45 HTTP 451 api.binance.com retry in 48
+11:40:33 HTTP 451 api.binance.com retry in 96
+11:42:09 giving up https://api.binance.com/api/v3/exchangeInfo
+11:42:10 HTTP 451 fapi.binance.com retry in 3
+11:42:13 HTTP 451 fapi.binance.com retry in 6
+11:42:19 HTTP 451 fapi.binance.com retry in 12
+11:42:31 HTTP 451 fapi.binance.com retry in 24
+11:42:55 HTTP 451 fapi.binance.com retry in 48
+11:43:43 HTTP 451 fapi.binance.com retry in 96
+11:45:19 giving up https://fapi.binance.com/fapi/v1/exchangeInfo
+11:45:19 HTTP 403 api.bybit.com retry in 3
+11:45:22 HTTP 403 api.bybit.com retry in 6
+11:45:28 HTTP 403 api.bybit.com retry in 12
+11:45:40 HTTP 403 api.bybit.com retry in 24
+11:46:04 HTTP 403 api.bybit.com retry in 48
+11:46:52 HTTP 403 api.bybit.com retry in 96
+11:48:28 giving up https://api.bybit.com/v5/market/instruments-info
+11:48:29 === stage snapshots
+11:48:30 === stage prices
+11:48:30 === stage entries
+11:48:37 entries: 5170 of 6979 coins
+11:48:37 === stage gecko
+11:48:37 HTTP 401 api.coingecko.com retry in 3
+11:48:41 HTTP 401 api.coingecko.com retry in 6
+11:48:47 HTTP 401 api.coingecko.com retry in 12
+11:48:59 HTTP 401 api.coingecko.com retry in 24
+11:49:23 HTTP 401 api.coingecko.com retry in 48
+11:50:11 HTTP 401 api.coingecko.com retry in 96
+11:51:47 giving up https://api.coingecko.com/api/v3/coins/list
+11:51:47 === stage llama
+11:51:48 === stage exchanges
+11:51:48 === stage regime
+11:51:48 === stage github
+11:51:48 === stage goplus
+11:51:48 === stage trends
+11:51:48 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
+11:51:48 === stage santiment
+11:51:48 === stage bigquery
+11:51:48 GCP_SA_JSON missing; skipping BigQuery
+11:51:48 === stage dune
+11:51:48 Dune not configured; skipping
+11:51:48 === stage features
+11:51:54 features 1000
+11:51:55 features 2000
+11:51:57 features 3000
+11:51:59 features 4000
+11:52:00 features 5000
+11:52:00 === stage report
+11:52:07 wrote /home/runner/work/gem_growth_study/gem_growth_study/reports/REPORT.md
+11:52:07 === stage scan
+11:52:30 scan candidates: 527
+11:52:30 ALL STAGES COMPLETE

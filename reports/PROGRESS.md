@@ -1,4 +1,4 @@
-# Progress (2026-12-04 12:29 UTC)
+# Progress (2026-12-05 11:52 UTC)
 
 | item | count |
 |---|---|
@@ -9,7 +9,7 @@
 | coins with price history done | 6947 |
 | coins with daily price blobs | 4531 |
 | gecko meta fetched | 2440 |
-| llama coins done | 769 |
+| llama coins done | 770 |
 | listings rows | 2807 |
 | entries | 5170 |
 | github done | 2274 |
