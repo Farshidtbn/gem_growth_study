@@ -1,67 +1,3 @@
-11:45:24 snapshot 2021-01-10 1000
-11:45:42 snapshot 2021-02-07 1000
-11:46:00 snapshot 2021-03-07 1000
-11:46:18 snapshot 2021-04-04 1000
-11:46:36 snapshot 2021-05-02 1000
-11:46:54 snapshot 2021-05-30 999
-11:47:12 snapshot 2021-06-27 1000
-11:47:30 snapshot 2021-07-25 1000
-11:47:48 snapshot 2021-08-22 999
-11:48:06 snapshot 2021-09-19 1000
-11:48:24 snapshot 2021-10-17 999
-11:48:42 snapshot 2021-11-14 999
-11:49:00 snapshot 2021-12-12 999
-11:49:13 time budget reached in stage snapshots - rerun to continue
-11:50:10 HTTP 401 min-api.cryptocompare.com retry in 3
-11:50:13 HTTP 401 min-api.cryptocompare.com retry in 6
-11:50:19 HTTP 401 min-api.cryptocompare.com retry in 12
-11:50:31 HTTP 401 min-api.cryptocompare.com retry in 24
-11:50:55 HTTP 401 min-api.cryptocompare.com retry in 48
-11:51:43 HTTP 401 min-api.cryptocompare.com retry in 96
-11:53:19 giving up https://min-api.cryptocompare.com/data/v2/histoday
-11:53:21 HTTP 451 api.binance.com retry in 3
-11:53:24 HTTP 451 api.binance.com retry in 6
-11:53:30 HTTP 451 api.binance.com retry in 12
-11:53:42 HTTP 451 api.binance.com retry in 24
-11:54:06 HTTP 451 api.binance.com retry in 48
-11:54:54 HTTP 451 api.binance.com retry in 96
-11:56:30 giving up https://api.binance.com/api/v3/exchangeInfo
-11:56:30 HTTP 451 fapi.binance.com retry in 3
-11:56:33 HTTP 451 fapi.binance.com retry in 6
-11:56:39 HTTP 451 fapi.binance.com retry in 12
-11:56:51 HTTP 451 fapi.binance.com retry in 24
-11:57:15 HTTP 451 fapi.binance.com retry in 48
-11:58:03 HTTP 451 fapi.binance.com retry in 96
-11:59:39 giving up https://fapi.binance.com/fapi/v1/exchangeInfo
-11:59:39 HTTP 403 api.bybit.com retry in 3
-11:59:42 HTTP 403 api.bybit.com retry in 6
-11:59:48 HTTP 403 api.bybit.com retry in 12
-12:00:00 HTTP 403 api.bybit.com retry in 24
-12:00:24 HTTP 403 api.bybit.com retry in 48
-12:01:12 HTTP 403 api.bybit.com retry in 96
-12:02:48 giving up https://api.bybit.com/v5/market/instruments-info
-12:02:49 HTTP 403 api.github.com retry in 3
-12:02:52 HTTP 403 api.github.com retry in 6
-12:02:58 HTTP 403 api.github.com retry in 12
-12:03:10 HTTP 403 api.github.com retry in 24
-12:03:34 HTTP 403 api.github.com retry in 48
-12:04:22 HTTP 403 api.github.com retry in 96
-12:05:58 giving up https://api.github.com/repos/bitcoin/bitcoin
-12:05:58 === stage snapshots
-12:06:02 snapshot 2022-01-09 998
-12:06:20 snapshot 2022-02-06 997
-12:06:38 snapshot 2022-03-06 995
-12:06:56 snapshot 2022-04-03 996
-12:07:14 snapshot 2022-05-01 997
-12:07:32 snapshot 2022-05-29 997
-12:07:50 snapshot 2022-06-26 995
-12:08:08 snapshot 2022-07-24 994
-12:08:26 snapshot 2022-08-21 995
-12:08:44 snapshot 2022-09-18 995
-12:09:02 snapshot 2022-10-16 995
-12:09:20 snapshot 2022-11-13 996
-12:09:38 snapshot 2022-12-11 996
-12:09:56 snapshot 2023-01-08 995
 12:10:14 snapshot 2023-02-05 995
 12:10:32 snapshot 2023-03-05 995
 12:10:50 snapshot 2023-04-02 995
@@ -398,3 +334,67 @@
 11:46:49 === stage scan
 11:47:01 scan candidates: 414
 11:47:01 ALL STAGES COMPLETE
+22:34:50 HTTP 401 min-api.cryptocompare.com retry in 3
+22:34:53 HTTP 401 min-api.cryptocompare.com retry in 6
+22:34:59 HTTP 401 min-api.cryptocompare.com retry in 12
+22:35:11 HTTP 401 min-api.cryptocompare.com retry in 24
+22:35:35 HTTP 401 min-api.cryptocompare.com retry in 48
+22:36:23 HTTP 401 min-api.cryptocompare.com retry in 96
+22:37:59 giving up https://min-api.cryptocompare.com/data/v2/histoday
+22:37:59 HTTP 451 api.binance.com retry in 3
+22:38:02 HTTP 451 api.binance.com retry in 6
+22:38:08 HTTP 451 api.binance.com retry in 12
+22:38:20 HTTP 451 api.binance.com retry in 24
+22:38:44 HTTP 451 api.binance.com retry in 48
+22:39:32 HTTP 451 api.binance.com retry in 96
+22:41:08 giving up https://api.binance.com/api/v3/exchangeInfo
+22:41:09 HTTP 451 fapi.binance.com retry in 3
+22:41:12 HTTP 451 fapi.binance.com retry in 6
+22:41:18 HTTP 451 fapi.binance.com retry in 12
+22:41:30 HTTP 451 fapi.binance.com retry in 24
+22:41:54 HTTP 451 fapi.binance.com retry in 48
+22:42:42 HTTP 451 fapi.binance.com retry in 96
+22:44:18 giving up https://fapi.binance.com/fapi/v1/exchangeInfo
+22:44:18 HTTP 403 api.bybit.com retry in 3
+22:44:21 HTTP 403 api.bybit.com retry in 6
+22:44:27 HTTP 403 api.bybit.com retry in 12
+22:44:39 HTTP 403 api.bybit.com retry in 24
+22:45:03 HTTP 403 api.bybit.com retry in 48
+22:45:51 HTTP 403 api.bybit.com retry in 96
+22:47:27 giving up https://api.bybit.com/v5/market/instruments-info
+22:47:28 === stage snapshots
+22:48:10 STAGE FAILED snapshots OverflowError('Python int too large to convert to SQLite INTEGER')
+22:48:10 === stage prices
+22:48:10 === stage entries
+22:48:19 entries: 5809 of 6979 coins
+22:48:20 === stage gecko
+22:48:20 HTTP 401 api.coingecko.com retry in 3
+22:48:23 HTTP 401 api.coingecko.com retry in 6
+22:48:29 HTTP 401 api.coingecko.com retry in 12
+22:48:41 HTTP 401 api.coingecko.com retry in 24
+22:49:05 HTTP 401 api.coingecko.com retry in 48
+22:49:53 HTTP 401 api.coingecko.com retry in 96
+22:51:29 giving up https://api.coingecko.com/api/v3/coins/list
+22:51:29 === stage llama
+22:51:30 === stage exchanges
+22:51:30 === stage regime
+22:51:30 === stage github
+22:51:30 === stage goplus
+22:51:30 === stage trends
+22:51:30 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
+22:51:30 === stage santiment
+22:51:30 === stage bigquery
+22:51:30 BigQuery not configured (no GCP_SA_JSON and no keyless credentials); skipping
+22:51:30 === stage dune
+22:51:30 Dune not configured; skipping
+22:51:30 === stage features
+22:51:38 features 1000
+22:51:40 features 2000
+22:51:41 features 3000
+22:51:42 features 4000
+22:51:44 features 5000
+22:51:44 === stage report
+22:51:50 wrote /home/runner/work/gem_growth_study/gem_growth_study/reports/REPORT.md
+22:51:51 === stage scan
+22:52:04 scan candidates: 414
+22:52:04 ALL STAGES COMPLETE
