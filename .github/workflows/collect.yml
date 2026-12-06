@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   actions: write
+  id-token: write
 concurrency:
   group: gem-run
   cancel-in-progress: false
@@ -30,6 +31,12 @@ jobs:
           path: data
           key: gem-data-none-${{ github.run_id }}
           restore-keys: gem-data-
+      - name: Google auth (keyless, optional)
+        if: ${{ vars.GCP_WIF_PROVIDER != '' }}
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
       - name: Offline self-test (logic only)
         run: python tests/selftest.py > /dev/null
       - name: Endpoint check
@@ -42,6 +49,7 @@ jobs:
           DUNE_API_KEY: ${{ secrets.DUNE_API_KEY }}
           DUNE_QUERY_IDS: ${{ secrets.DUNE_QUERY_IDS }}
           GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
+          GCP_PROJECT: ${{ vars.GCP_PROJECT }}
           SANTIMENT_API_KEY: ${{ secrets.SANTIMENT_API_KEY }}
       - name: Run pipeline
         run: python run.py all --budget-hours ${{ github.event.inputs.budget || '5.0' }}

@@ -15,10 +15,13 @@ def run_bigquery(db, cl, budget, max_gb=900.0, force=False):
     except ImportError:
         log("google-cloud-bigquery not installed; skipping"); return True
     sa = key("GCP_SA_JSON")
-    if not sa:
-        log("GCP_SA_JSON missing; skipping BigQuery"); return True
-    cli = bigquery.Client(credentials=service_account.Credentials.from_service_account_info(json.loads(sa)),
-                          project=json.loads(sa)["project_id"])
+    if sa:                                              # service-account key (blocked by some organisation policies)
+        cli = bigquery.Client(credentials=service_account.Credentials.from_service_account_info(json.loads(sa)),
+                              project=json.loads(sa)["project_id"])
+    elif key("GCP_PROJECT") and os.getenv("GOOGLE_APPLICATION_CREDENTIALS"):   # keyless: Workload Identity Federation from GitHub Actions
+        cli = bigquery.Client(project=key("GCP_PROJECT"))
+    else:
+        log("BigQuery not configured (no GCP_SA_JSON and no keyless credentials); skipping"); return True
     pairs = []
     for cid, t0, meta in db.q("select e.cid, e.t0, g.meta from entries e join gecko g on g.cid=e.cid where g.meta is not null"):
         addr = ((json.loads(meta) or {}).get("platforms") or {}).get("ethereum")
