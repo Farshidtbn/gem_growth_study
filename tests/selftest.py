@@ -60,6 +60,7 @@ analyze.report(db); analyze.report(db, exec_only=True); scan.run_scan(db, topn=1
 rep = (REPORTS / "REPORT.md").read_text()
 assert "Base rates" in rep and "Out-of-time" in rep and "Hit rate by entry market-cap band" in rep
 assert (REPORTS / "REPORT_EXEC.md").exists()
+assert "Executability: capacity" in rep and "Timing of the 10x winners" in rep
 print(rep[:2500]); print("...\n"); print((REPORTS / "SCAN.md").read_text()[:1500])
 n_e = db.q("select count(*) from entries where feats!='{}'")[0][0]; print("entries with features:", n_e)
 assert n_e > 100

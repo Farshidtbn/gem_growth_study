@@ -321,6 +321,22 @@ def labels(D, cid, S, i):
                 L["after10x_%d" % k] = close[j] / p0 * (hair if dead and last < tgt else 1)
             else:
                 L["after10x_%d" % k] = None
+    # ---- timing / adverse-move metrics (all entries) ----
+    for m_ in (2, 3, 5):
+        k_ = first_hit(m_, n - 1)
+        L["t_%dx" % m_] = days[k_] - d0 if k_ is not None else None
+    for w_ in (30, 90, 365):
+        j_ = bisect.bisect_right(days, d0 + w_) - 1
+        L["mae_%d" % w_] = min(close[i:j_ + 1]) / p0 if (last >= d0 + w_ or dead) else None   # worst close vs entry inside the window
+    u_ = next((k for k in range(i + 1, n) if close[k] < p0), None)
+    L["t_underwater"] = days[u_] - d0 if u_ is not None else None                              # first close below the entry price
+    L["share_above_entry"] = sum(1 for c in close[i:] if c >= p0) / (n - i)
+    if fh is not None:
+        L["mae_pre10x"] = min(close[i:fh + 1]) / p0                                            # worst drawdown from entry before the first 10x
+        post_ = close[pk:]; mn_ = min(post_); kt_ = pk + post_.index(mn_)
+        L["trough_after_peak"] = mn_ / close[pk]; L["days_peak_to_trough"] = days[kt_] - days[pk]
+        b_ = next((k for k in range(pk + 1, n) if close[k] <= p0), None)
+        L["days_peak_to_entry"] = days[b_] - days[pk] if b_ is not None else None            # peak -> back to the entry price
     L["glitch"] = int(L["max_jump"] > P["glitch_jump"] or L.get("peak_ret", 0) > P["glitch_peak"])
     w = waves(days, close, i)
     L["waves"] = [[a, b, round(g, 2), None if dd is None else round(dd, 3)] for a, b, g, dd in w][:14]

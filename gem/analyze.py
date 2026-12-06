@@ -240,6 +240,54 @@ def report(db, exec_only=False):
                    M.num(M.median([r["L"]["events"][k] - r["L"]["first10_day"] for r in hs]), 0),
                    M.pct(sum(r["L"]["events"][k] <= r["L"]["first10_day"] for r in hs) / len(hs))))
     A(table(["listing", "winners with it", "listed before entry", "median days entry→listing", "median days 10x→listing (neg = before)", "listed before reaching 10x"], rr))
+    # ---- executability / timing ----
+    def q3(x):
+        x = M.clean(x)
+        return "–" if not x else "%s / %s / %s" % (M.num(M.quantile(x, .25)), M.num(M.median(x)), M.num(M.quantile(x, .75)))
+    A("## 6b. Executability: capacity, adverse moves and timing\n")
+    A("Capacity rule of thumb: about 1% of the 7-day average 24h volume can be bought without visibly moving the price (5% is aggressive). This is an assumption, not a measured price impact; thin books move more. "
+      "Cells show Q1 / median / Q3 where marked.\n")
+    for gname, gx in [g for g in G if g[0] in ("pre-2020", "2020+")]:
+        rr = []
+        for lo_, hi_ in bands:
+            sub = [r for r in gx if r["f"].get("ln_mcap") is not None and r["f"].get("ln_vol") is not None and lo_ * 1e6 <= math.exp(r["f"]["ln_mcap"]) < hi_ * 1e6]
+            if len(sub) < 20:
+                continue
+            adv = [math.exp(r["f"]["ln_vol"]) for r in sub]; win = [r for r in sub if r["L"]["hit10_life"]]
+            wadv = [math.exp(r["f"]["ln_vol"]) for r in win]
+            rr.append(("$%s-%sM" % (lo_, hi_), len(sub), len(win), M.num(M.median(adv) / 1e3, 0), M.num(0.01 * M.median(adv) / 1e3, 1), M.num(0.05 * M.median(adv) / 1e3, 1),
+                       M.num(0.01 * M.median(wadv) / 1e3, 1) if wadv else "–", M.num(M.median([0.01 * a / math.exp(r["f"]["ln_mcap"]) * 100 for a, r in zip(adv, sub)]), 2)))
+        A("**Capacity, %s**\n" % gname)
+        A(table(["entry mcap", "entries", "winners (10x)", "median 24h vol $k", "capacity @1% $k", "capacity @5% $k", "winners' median capacity @1% $k", "1% of volume as % of mcap"], rr))
+    A("**Worst move against you (all entries): worst close inside the window vs the entry price**\n")
+    rr = []
+    for gname, gx in G:
+        tu = [r["L"].get("t_underwater") for r in gx]
+        rr.append((gname, len(gx), q3([r["L"].get("mae_30") for r in gx]), q3([r["L"].get("mae_90") for r in gx]), q3([r["L"].get("mae_365") for r in gx]),
+                   M.pct(sum(1 for x in tu if x is not None and x <= 7) / len(gx)), M.pct(sum(1 for x in tu if x is not None and x <= 30) / len(gx)),
+                   M.pct(M.median([r["L"].get("share_above_entry") for r in gx]))))
+    A(table(["group", "entries", "worst close 30d (Q1/med/Q3, x)", "worst close 90d", "worst close 365d", "closed below entry within 7d", "within 30d", "median share of life above entry"], rr))
+    A("**Timing of the 10x winners (days; Q1 / median / Q3)**\n")
+    rr = []
+    for gname, gx in G:
+        hs = [r for r in gx if r["L"]["hit10_life"]]
+        if len(hs) < 10:
+            continue
+        pe = [r["L"].get("days_peak_to_entry") for r in hs]
+        rr.append((gname, len(hs), q3([r["L"].get("t_2x") for r in hs]), q3([r["L"].get("t_3x") for r in hs]), q3([r["L"].get("t_5x") for r in hs]),
+                   q3([r["L"]["days_to_10x"] for r in hs]), q3([r["L"]["days_to_peak"] for r in hs]), q3([r["L"].get("days_peak_to_trough") for r in hs]),
+                   q3([r["L"].get("trough_after_peak") for r in hs]), M.pct(sum(1 for x in pe if x is not None) / len(hs)), q3(pe)))
+    A(table(["group", "winners", "to 2x", "to 3x", "to 5x", "to 10x", "entry→peak", "peak→trough", "trough as share of peak", "ever back at entry price after peak", "days peak→entry price"], rr))
+    A("**What winners went through before the 10x**\n")
+    rr = []
+    for gname, gx in G:
+        hs = [r for r in gx if r["L"]["hit10_life"]]
+        if len(hs) < 10:
+            continue
+        tu = [r["L"].get("t_underwater") for r in hs]; first10 = [r["L"]["days_to_10x"] for r in hs]
+        below = [(t, f_) for t, f_ in zip(tu, first10) if t is not None and t <= f_]
+        rr.append((gname, len(hs), q3([r["L"].get("mae_pre10x") for r in hs]), M.pct(len(below) / len(hs)), q3([t for t, _ in below])))
+    A(table(["group", "winners", "worst close before 10x as multiple of entry (Q1/med/Q3)", "fell below entry before reaching 10x", "days until first close below entry (Q1/med/Q3)"], rr))
     # ---- features
     feats_all = MODEL_FEATS + REPORT_ONLY
     A("## 7. Which metrics separate winners (target %s)\n" % T)
