@@ -24,9 +24,9 @@ def _row(it, day):
             price, q.get("volume24h"), mcap, circ, it.get("maxSupply"), it.get("marketPairCount"))
 
 
-def fetch_snapshot(cl, day):
-    out, ds, start = [], o2d(day), 1
-    while start <= 1000:            # follow the real page size (the API may cap it below 200)
+def fetch_snapshot(cl, day, start=1, depth=1000):
+    out, ds = [], o2d(day)
+    while start <= depth:           # follow the real page size (the API may cap it below 200)
         j = cl.get(HIST, params=dict(convertId=2781, date=ds, limit=200, start=start))
         data = (j or {}).get("data")
         if isinstance(data, dict):
@@ -35,7 +35,7 @@ def fetch_snapshot(cl, day):
             break
         out += [r for r in (_row(it, day) for it in data) if r]
         start += len(data)
-    return out or fetch_snapshot_html(cl, day)
+    return out or (fetch_snapshot_html(cl, day) if start == 1 else [])
 
 
 def fetch_snapshot_html(cl, day):
@@ -78,6 +78,23 @@ def run_snapshots(db, cl, budget):
                 fails += 1
                 if fails >= 6:
                     raise RuntimeError("CMC snapshot endpoint returns nothing (blocked or changed). Run `python run.py check`.")
+        d += P["snapshot_step_days"]
+    # deep pass: ranks 1001..snapshot_depth (point-in-time universe below the top 1000)
+    d, deep_fails = d2o(P["start_date"]), 0
+    while d <= end and P["snapshot_depth"] > 1000 and deep_fails < 6:
+        if not db.done("snapdeep", d):
+            if budget.over():
+                db.build_coins(); return False
+            rows = fetch_snapshot(cl, d, start=1001, depth=P["snapshot_depth"])
+            if rows:
+                db.many("insert or replace into snapshots values(?,?,?,?,?,?,?,?,?,?,?,?)", rows)
+                db.mark("snapdeep", d, str(len(rows))); db.commit(); deep_fails = 0
+            elif cl.status == 0:
+                deep_fails += 1
+                if deep_fails >= 6:
+                    log("deep snapshots (rank>1000) not available from this endpoint; continuing with the top 1000 only")
+            else:
+                db.mark("snapdeep", d, "0"); db.commit()
         d += P["snapshot_step_days"]
     db.build_coins()
     return True

@@ -2,15 +2,17 @@
 + k-nearest historical look-alikes (hit rate, closest winners and closest failures)."""
 import csv, json
 from .config import P, REPORTS
-from .build import Data, features, load_entries, MODEL_FEATS, NO_SCAN, find_entry
+import math
+from .build import Data, features, load_entries, MODEL_FEATS, NO_SCAN, find_entry, excluded
 from .analyze import numfeats, ev, table, horizon
 from .util import o2d, log
 from . import mathx as M
 
 
 def run_scan(db, topn=40, k=60):
-    hist = load_entries(db); T = P["target"]
-    hist = ev(hist, T)
+    hist = [r for r in load_entries(db) if not (r["L"].get("pegged") or (P["exclude_glitch"] and r["L"].get("glitch")))]
+    hist = [r for r in hist if r["f"].get("ln_mcap") is not None and r["f"]["ln_mcap"] >= math.log(P["exec_min_mcap"]) and r["f"].get("ln_vol", 0) >= math.log(P["exec_min_vol"])]
+    T = P["target"]; hist = ev(hist, T)
     if len(hist) < 200 or sum(r["L"][T] for r in hist) < 15:
         log("not enough history for scan"); return
     feats = [c for c in numfeats(hist, MODEL_FEATS) if c not in NO_SCAN]
@@ -19,7 +21,7 @@ def run_scan(db, topn=40, k=60):
     w, b = M.logistic_fit(X, y); base = sum(y) / len(y)
     D = Data(db); out = []
     for cid, c in D.coins.items():
-        if c["last"] < D.data_end - 14 or (c["best"] or 10 ** 9) > P["max_universe_rank"]:
+        if c["last"] < D.data_end - 14 or (c["best"] or 10 ** 9) > P["max_universe_rank"] or excluded(c["name"], c["symbol"]):
             continue
         S = D.series(cid)
         if not S[0]:
@@ -27,7 +29,7 @@ def run_scan(db, topn=40, k=60):
         i = len(S[0]) - 1
         days, close, vol, mcap, daily = S
         v = sum(vol[max(0, i - 6):i + 1]) / len(vol[max(0, i - 6):i + 1]) if daily else vol[i]
-        if not mcap[i] or not (P["min_mcap"] <= mcap[i] <= P["max_mcap"]) or v < P["min_vol"] or days[-1] - days[0] > P["scan_max_age_days"]:
+        if not mcap[i] or not (P["exec_min_mcap"] <= mcap[i] <= P["max_mcap"]) or v < P["exec_min_vol"] or days[-1] - days[0] > P["scan_max_age_days"]:
             continue
         f = features(D, cid, S, i); q = M.vec(f, feats, st)
         nn = M.knn(q, X, k)

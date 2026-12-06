@@ -18,7 +18,7 @@ def run_stage(name, db, cl, bud, args):
          "exchanges": exchanges.run_exchanges, "regime": extras.run_regime, "entries": lambda d, c, b: build.stage_entries(d),
          "github": extras.run_github, "goplus": extras.run_goplus, "trends": extras.run_trends, "santiment": extras.run_santiment,
          "bigquery": lambda d, c, b: onchain.run_bigquery(d, c, b, force=args.force_bq), "dune": onchain.run_dune,
-         "features": lambda d, c, b: build.stage_features(d), "report": lambda d, c, b: (analyze.report(d), True)[1],
+         "features": lambda d, c, b: build.stage_features(d), "report": lambda d, c, b: (analyze.report(d), analyze.report(d, exec_only=True), True)[2],
          "scan": lambda d, c, b: (scan.run_scan(d), True)[1]}[name]
     log("=== stage", name)
     try:
@@ -110,6 +110,8 @@ def main():
     todo = STAGES if a.stage == "all" else [a.stage]
     if a.from_stage:
         todo = STAGES[STAGES.index(a.from_stage):]
+    if a.stage == "all" and (DATA / "COMPLETE").exists():
+        (DATA / "COMPLETE").unlink()         # a new full pass must be able to re-trigger itself
     try:
         for s in todo:
             ok = run_stage(s, db, cl, bud, a)

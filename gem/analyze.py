@@ -19,6 +19,7 @@ def ev(rows, T):
 
 
 def basket(rets):
+    rets = [min(x, P["ret_cap"]) for x in rets]
     n = len(rets)
     if not n:
         return None
@@ -114,23 +115,74 @@ def rule_txt(rule):
     return " AND ".join("%s %s %.3g" % (c, o, t) for c, o, t in rule)
 
 
-def report(db):
-    rows = load_entries(db)
-    if not rows:
+def report(db, exec_only=False):
+    allrows = load_entries(db)
+    if not allrows:
         raise SystemExit("no entries with features; run stages entries+features first")
+    sus = [r for r in allrows if r["L"].get("glitch") and not r["L"].get("pegged")]
+    bad = [r for r in allrows if r["L"].get("pegged") or (P["exclude_glitch"] and r["L"].get("glitch"))]
+    badid = {r["cid"] for r in bad}
+    rows = [r for r in allrows if r["cid"] not in badid]
+    if exec_only:
+        lo_m, lo_v = math.log(P["exec_min_mcap"]), math.log(P["exec_min_vol"])
+        rows = [r for r in rows if r["f"].get("ln_mcap") is not None and r["f"]["ln_mcap"] >= lo_m and r["f"].get("ln_vol", 0) >= lo_v]
     T = P["target"]; H = horizon(T); out = []
     A = out.append
-    A("# Gem-growth study report\n")
+    A("# Gem-growth study report%s\n" % (" — EXECUTABLE subset (entry mcap >= $%s, volume >= $%s)" % ("{:,.0f}".format(P["exec_min_mcap"]), "{:,.0f}".format(P["exec_min_vol"])) if exec_only else ""))
+    A("Universe is point-in-time: a coin can only enter while it is already ranked in the CMC top 1000 (coins below rank 1000 are not observable; "
+      "including them only when they later rose into the top 1000 would inflate hit rates).\n")
+    A("Suspect-data entries (single-day jump > %gx or peak > %g x) are %s: %d entries, e.g. %s.\n"
+      % (P["glitch_jump"], P["glitch_peak"], "EXCLUDED" if P["exclude_glitch"] else "KEPT (set exclude_glitch=True in config to drop them)", len(sus),
+         ", ".join(r["name"] for r in sorted(sus, key=lambda r: -r["L"].get("max_jump", 0))[:10]) or "–"))
+    A("USD-pegged coins removed: %d. Wrapped/bridged/tokenized/stable assets are excluded at entry detection. "
+      "Buy price = next daily close after the signal. Multiples are capped at %gx inside means (medians are not affected). Coins known only from weekly top-1000 snapshots that left the top 1000 "
+      "exit at their last snapshot price with a %d%% haircut (status 'dead' for them really means 'left the top 1000').\n"
+      % (len([r for r in bad if r["L"].get("pegged")]), P["ret_cap"], 100 * P["weekly_exit_haircut"]))
+    if sus:
+        rr = []
+        for gname, gx in [g for g in groups(rows) if g[0] in ("ALL", "pre-2020", "2020+")]:
+            e_all = ev(gx, T); e_clean = ev([r for r in gx if not r["L"].get("glitch")], T)
+            if e_all and e_clean:
+                rr.append((gname, len(e_all), M.pct(sum(r["L"][T] for r in e_all) / len(e_all)), len(e_clean), M.pct(sum(r["L"][T] for r in e_clean) / len(e_clean))))
+        A("Effect of suspect-data entries on the headline rate (target %s):\n" % T)
+        A(table(["group", "n with suspects", "hit rate", "n without suspects", "hit rate"], rr))
     A("Entry = first observation with market cap %s-%s USD and 24h volume >= %s (pre-2018: %s). Target `%s` = close >= %gx entry price for %d consecutive "
       "daily closes (1 weekly obs when only weekly data) within %d days. Dead coins exit at last price with a %d%% extra haircut. "
       "Data starts at CMC's first snapshot (2013-04); 2010-2013 only had Bitcoin-era forks with no CMC history.\n"
       % ("{:,.0f}".format(P["min_mcap"]), "{:,.0f}".format(P["max_mcap"]), "{:,.0f}".format(P["min_vol"]), "{:,.0f}".format(P["min_vol_pre2018"]),
-         T, P["hit_mult"], H, H, 100 * P["delist_haircut"]))
+         T, P["hit_mult"], P["confirm_obs_daily"], H, 100 * P["delist_haircut"]))
     G = groups(rows)
     A("## 1. Dataset\n")
-    A(table(["group", "entries", "daily-data share", "dead share", "hit10 (life) share"],
+    A(table(["group", "entries", "daily-data share", "dead share", "of which weekly-only 'left top-1000'", "hit10 (life) share"],
             [(n, len(x), M.pct(M.mean([r["L"]["daily"] for r in x])), M.pct(M.mean([r["L"]["dead"] for r in x])),
-              M.pct(M.mean([r["L"]["hit10_life"] for r in x]))) for n, x in G]))
+              M.pct(M.mean([r["L"].get("left_top1000", 0) for r in x])), M.pct(M.mean([r["L"]["hit10_life"] for r in x]))) for n, x in G]))
+    A("### Hit rate by entry market-cap band (the tiny-cap effect: small caps hit 10x more often but are the least executable)\n")
+    bands = [(0.1, 0.5), (0.5, 2), (2, 7), (7, 20), (20, 60), (60, 300)]
+    for gname, gx in [g for g in G if g[0] in ("pre-2020", "2020+")]:
+        rr = []
+        for lo_, hi_ in bands:
+            sub = [r for r in gx if r["f"].get("ln_mcap") is not None and lo_ * 1e6 <= math.exp(r["f"]["ln_mcap"]) < hi_ * 1e6]
+            e = ev(sub, T)
+            if len(e) >= 20:
+                k = sum(r["L"][T] for r in e); a_, b_ = M.wilson(k, len(e))
+                rets = [r["L"]["ret_%d" % H] for r in e if r["L"].get("ret_%d" % H) is not None]
+                rr.append(("$%s-%sM" % (lo_, hi_), len(e), M.pct(k / len(e)), "%s–%s" % (M.pct(a_), M.pct(b_)), M.num(M.median(rets)),
+                           M.num(M.median([math.exp(r["f"]["ln_vol"]) / 1e3 for r in e]), 0)))
+        nm = ev([r for r in gx if r["f"].get("ln_mcap") is None], T)
+        if len(nm) >= 20:
+            k = sum(r["L"][T] for r in nm); a_, b_ = M.wilson(k, len(nm))
+            rr.append(("no market cap", len(nm), M.pct(k / len(nm)), "%s–%s" % (M.pct(a_), M.pct(b_)), "–", "–"))
+        A("**%s**\n" % gname); A(table(["entry mcap", "n", "P(>=10x in %dd)" % H, "95% CI", "median multiple", "median 24h vol $k"], rr))
+    A("### Hit rate by CMC rank at entry\n")
+    rbands = [(1, 200), (201, 500), (501, 1000), (1001, 2000), (2001, 5000), (5001, 10 ** 9)]
+    for gname, gx in [g for g in G if g[0] in ("pre-2020", "2020+")]:
+        rr = []
+        for lo_, hi_ in rbands:
+            e = ev([r for r in gx if r["f"].get("rank0") is not None and lo_ <= r["f"]["rank0"] <= hi_], T)
+            if len(e) >= 20:
+                k = sum(r["L"][T] for r in e); a_, b_ = M.wilson(k, len(e))
+                rr.append(("%d-%s" % (lo_, hi_ if hi_ < 10 ** 8 else "∞"), len(e), M.pct(k / len(e)), "%s–%s" % (M.pct(a_), M.pct(b_))))
+        A("**%s**\n" % gname); A(table(["rank at entry", "n", "P(>=10x in %dd)" % H, "95% CI"], rr))
     A("## 2. Base rates: P(>= Nx within horizon) when buying every entry (survivorship-free)\n")
     for n, x in G:
         rr = []
@@ -251,7 +303,9 @@ def report(db):
                  ("median supply growth 180d", M.pct(M.median([r["L"].get("diag_supply_g180") for r in w_])), M.pct(M.median([r["L"].get("diag_supply_g180") for r in l_]))),
                  ("median volume ratio 180d", M.num(M.median([r["L"].get("diag_vol_ratio_180") for r in w_])), M.num(M.median([r["L"].get("diag_vol_ratio_180") for r in l_]))),
                  ("median final multiple", M.num(M.median([r["L"]["final_ret"] for r in w_])), M.num(M.median([r["L"]["final_ret"] for r in l_])))]))
-    (REPORTS / "REPORT.md").write_text("\n".join(out), encoding="utf-8")
+    (REPORTS / ("REPORT_EXEC.md" if exec_only else "REPORT.md")).write_text("\n".join(out), encoding="utf-8")
+    if exec_only:
+        return
     with open(REPORTS / "csv" / "entries_flat.csv", "w", newline="") as fh:
         cols = sorted({k for r in rows for k in r["f"]}); lc = [k for k in rows[0]["L"] if not isinstance(rows[0]["L"][k], (list, dict))]
         w = csv.writer(fh); w.writerow(["cid", "symbol", "name", "t0", "era"] + cols + ["L_" + k for k in lc])

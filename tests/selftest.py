@@ -34,7 +34,8 @@ for d in weeks:
     alive = sorted(((v["rows"][d][2], c) for c, v in paths.items() if d in v["rows"]), reverse=True)
     for rk, (m, c) in enumerate(alive, 1):
         pr, vol, mc, circ = paths[c]["rows"][d]
-        snap.append((d, c, paths[c]["sym"], paths[c]["name"], "coin%d" % c, rk, pr, vol, mc, circ, circ * 2, 20 + rk % 50))
+        nomc = c % 20 == 0 and c > 1
+        snap.append((d, c, paths[c]["sym"], paths[c]["name"], "coin%d" % c, rk, pr, vol, None if nomc else mc, None if nomc else circ, None if nomc else circ * 2, 20 + rk % 50))
 db.many("insert or replace into snapshots values(?,?,?,?,?,?,?,?,?,?,?,?)", snap); db.build_coins()
 for cid, v in paths.items():  # daily history for ~40% of coins
     if cid > 1 and random.random() < 0.4:
@@ -42,7 +43,7 @@ for cid, v in paths.items():  # daily history for ~40% of coins
         for a, b in zip(ds, ds[1:]):
             for j in range(7):
                 f = j / 7.0; pr = math.exp(math.log(v["rows"][a][0]) * (1 - f) + math.log(v["rows"][b][0]) * f + random.gauss(0, 0.01))
-                out.append([a + j, pr, pr, pr, pr, v["rows"][a][1] / 7, pr * v["rows"][a][3]])
+                out.append([a + j, pr, pr, pr, pr, v["rows"][a][1] / 7, None if cid % 20 == 0 else pr * v["rows"][a][3]])
         db.put_prices(cid, out, "synthetic")
     if cid in (1,):
         db.put_prices(1, [[d + j, v["rows"][d][0]] * 1 and [d + j, 0, 0, 0, v["rows"][d][0], 1, v["rows"][d][2]] for d in sorted(v["rows"]) for j in range(7)], "synthetic")
@@ -55,9 +56,10 @@ for cid, v in paths.items():
         db.x("insert into listings values(?,?,?,?,?)", ("binance", "spot", v["sym"], min(v["rows"]) + random.randint(60, 400), "synthetic"))
 db.commit()
 build.stage_entries(db); build.stage_features(db)
-analyze.report(db); scan.run_scan(db, topn=10)
+analyze.report(db); analyze.report(db, exec_only=True); scan.run_scan(db, topn=10)
 rep = (REPORTS / "REPORT.md").read_text()
-assert "Base rates" in rep and "Out-of-time" in rep
+assert "Base rates" in rep and "Out-of-time" in rep and "Hit rate by entry market-cap band" in rep
+assert (REPORTS / "REPORT_EXEC.md").exists()
 print(rep[:2500]); print("...\n"); print((REPORTS / "SCAN.md").read_text()[:1500])
 n_e = db.q("select count(*) from entries where feats!='{}'")[0][0]; print("entries with features:", n_e)
 assert n_e > 100

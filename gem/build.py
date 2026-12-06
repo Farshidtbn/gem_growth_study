@@ -1,5 +1,5 @@
 """Entry detection (gem stage), point-in-time features, outcome labels, growth waves."""
-import bisect, collections, json, math
+import bisect, collections, json, math, re
 from .config import P, ERAS
 from .util import d2o, o2d, log, norm
 from . import mathx as M
@@ -20,6 +20,14 @@ MODEL_FEATS = ["ln_mcap", "ln_vol", "vol_mcap", "rank0", "ret_7", "ret_30", "ret
                "oc_holders_ln", "oc_top10", "oc_transfers30_ln", "oc_senders30_ln", "oc_age", "dune_holders", "dune_top10"] + list(SECTORS)
 REPORT_ONLY = ["age_days", "run_up_first", "n_cex0"] + ["lst_" + k for k in LISTING_KEYS]
 NO_SCAN = {"age_days", "run_up_first"}
+
+
+STABLE_SYMS = {"USDT", "USDC", "DAI", "BUSD", "TUSD", "USDE", "FDUSD", "USDD", "PAX", "GUSD", "USDP", "LUSD", "FRAX", "PYUSD", "EURS"}
+
+
+def excluded(name, symbol):
+    """wrapped / bridged / tokenized / stable assets are not independent 'gems'"""
+    return bool(re.search(P["exclude_regex"], name or "")) or (symbol or "").upper() in STABLE_SYMS
 
 
 def cycle_of(day):
@@ -117,13 +125,24 @@ class Data:
         return [x[0] for x in sn], [x[2] for x in sn], [x[3] or 0.0 for x in sn], [x[4] for x in sn], False
 
 
-def find_entry(S):
+def find_entry(S, sd=None):
+    """sd = snapshot days of this coin. Point-in-time universe: the coin must already be in the CMC top 1000 at entry
+    (otherwise the sample only contains coins that LATER reached the top 1000 = look-ahead / survivorship bias)."""
     days, close, vol, mcap, daily = S
     lo, hi, cut = P["min_mcap"], P["max_mcap"], d2o("2018-01-01")
     for i in range(len(days)):
         m = mcap[i]
-        if not m or close[i] <= 0 or not (lo <= m <= hi):
+        if close[i] <= 0:
             continue
+        if m:
+            if not (lo <= m <= hi):
+                continue
+        elif not P["allow_no_mcap"]:
+            continue
+        if sd is not None:
+            j = bisect.bisect_right(sd, days[i]) - 1
+            if j < 0 or days[i] - sd[j] > P["snapshot_step_days"]:
+                continue
         v = sum(vol[max(0, i - 6):i + 1]) / len(vol[max(0, i - 6):i + 1]) if daily else vol[i]
         if v >= (P["min_vol_pre2018"] if days[i] < cut else P["min_vol"]):
             return i
@@ -135,10 +154,10 @@ def stage_entries(db, budget=None):
     db.x("delete from entries")
     rows = []
     for cid, c in D.coins.items():
-        if (c["best"] or 10 ** 9) > P["max_universe_rank"]:
+        if (c["best"] or 10 ** 9) > P["max_universe_rank"] or excluded(c["name"], c["symbol"]):
             continue
         S = D.series(cid)
-        i = find_entry(S) if S[0] else None
+        i = find_entry(S, [x[0] for x in D.snap.get(cid, [])]) if S[0] else None
         if i is not None:
             rows.append((cid, S[0][i], era_of(S[0][i]), macro_of(S[0][i]), "{}", "{}"))
     db.many("insert into entries values(?,?,?,?,?,?)", rows); db.commit()
@@ -150,7 +169,7 @@ def features(D, cid, S, i):
     days, close, vol, mcap, daily = S
     d0 = days[i]; f = {}
     v = sum(vol[max(0, i - 6):i + 1]) / len(vol[max(0, i - 6):i + 1]) if daily else vol[i]
-    f["ln_mcap"] = math.log(mcap[i]); f["ln_vol"] = math.log(max(v, 1.0)); f["vol_mcap"] = v / mcap[i]
+    f["ln_mcap"] = math.log(mcap[i]) if mcap[i] else None; f["ln_vol"] = math.log(max(v, 1.0)); f["vol_mcap"] = v / mcap[i] if mcap[i] else None
     sn = D.snap.get(cid, []); sd = [x[0] for x in sn]; j = bisect.bisect_right(sd, d0) - 1
     f["rank0"] = sn[j][1] if j >= 0 else None
     f["mcap_fdv"] = (sn[j][5] / sn[j][6]) if j >= 0 and sn[j][5] and sn[j][6] else None
@@ -201,11 +220,11 @@ def features(D, cid, S, i):
         if t and t > 0:
             f["ln_tvl"] = math.log(t); t30 = at(dd, tvl, d0 - 30)
             f["tvl_g30"] = t / t30 - 1 if t30 and t30 > 0 else None
-            f["mcap_tvl"] = mcap[i] / t
+            f["mcap_tvl"] = mcap[i] / t if mcap[i] else None
         lo_, hi_ = bisect.bisect_right(dd, d0 - 30), bisect.bisect_right(dd, d0)
         fs = sum(x or 0 for x in fees[lo_:hi_])
         f["ln_fees30"] = math.log(fs) if fs > 0 else None
-        f["mcap_fees"] = mcap[i] / (fs * 12) if fs > 0 else None
+        f["mcap_fees"] = mcap[i] / (fs * 12) if fs > 0 and mcap[i] else None
     else:
         f["has_tvl"] = 0
     rs = [a for d, a in D.raises.get(cid, []) if d <= d0]
@@ -257,10 +276,15 @@ def waves(days, close, i, rev=2.0):
 
 def labels(D, cid, S, i):
     days, close, vol, mcap, daily = S
+    if daily and P["entry_delay_days"] and i + 1 < len(days):
+        i += 1                                   # signal at close i, execution at the next daily close
     d0, p0, n, last = days[i], close[i], len(days), days[-1]
     dead = last < D.data_end - P["dead_gap_days"]
-    hair = 1 - P["delist_haircut"]; conf = P["confirm_obs_daily"] if daily else 1
-    L = dict(dead=int(dead), last_day=last, life_days=last - d0, daily=int(daily))
+    hair = 1 - (P["delist_haircut"] if daily else P["weekly_exit_haircut"]); conf = P["confirm_obs_daily"] if daily else 1
+    L = dict(dead=int(dead), last_day=last, life_days=last - d0, daily=int(daily), left_top1000=int(dead and not daily))
+    win = close[i:i + 180]
+    L["pegged"] = int(0.85 < p0 < 1.15 and max(win) / min(win) < 1.15)
+    L["max_jump"] = max((close[k] / close[k - 1] for k in range(i + 1, n) if close[k - 1] > 0), default=1.0)
 
     def first_hit(mult, jmax):
         run = 0
@@ -297,6 +321,7 @@ def labels(D, cid, S, i):
                 L["after10x_%d" % k] = close[j] / p0 * (hair if dead and last < tgt else 1)
             else:
                 L["after10x_%d" % k] = None
+    L["glitch"] = int(L["max_jump"] > P["glitch_jump"] or L.get("peak_ret", 0) > P["glitch_peak"])
     w = waves(days, close, i)
     L["waves"] = [[a, b, round(g, 2), None if dd is None else round(dd, 3)] for a, b, g, dd in w][:14]
     L["n_waves3"] = sum(1 for x in w if x[2] >= 3)
