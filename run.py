@@ -42,6 +42,7 @@ def check(db, cl):
              ("Bybit instruments", lambda: len(((cl.get("https://api.bybit.com/v5/market/instruments-info", params=dict(category="linear")) or {}).get("result") or {}).get("list", []))),
              ("Upbit markets", lambda: len(cl.get("https://api.upbit.com/v1/market/all") or [])),
              ("Coinbase products", lambda: len(cl.get("https://api.exchange.coinbase.com/products") or [])),
+             ("GeckoTerminal new pools", lambda: len((cl.get("https://api.geckoterminal.com/api/v2/networks/eth/new_pools", params=dict(page=1)) or {}).get("data", []))),
              ("Fear&Greed", lambda: len((cl.get("https://api.alternative.me/fng/", params=dict(limit=5)) or {}).get("data", []))),
              ("CoinMetrics community", lambda: len((cl.get("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics", params=dict(assets="btc", metrics="AdrActCnt", page_size=5)) or {}).get("data", []))),
              ("GitHub API", lambda: len(cl.get("https://api.github.com/repos/bitcoin/bitcoin") or {})),
