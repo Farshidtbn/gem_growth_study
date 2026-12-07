@@ -8,7 +8,35 @@ from ..util import o2d, log
 BQ_SQL = (ROOT / "sql" / "bq_eth_token_t0.sql")
 
 
+def prepare_manual_bigquery(db):
+    """Keyless route: (1) write reports/csv/bq_pairs.csv (cid, token, t0) for the Colab notebook, (2) import manual/bq_onchain.csv
+    (the notebook's output, uploaded by the user to the repo) into the extras table."""
+    import csv
+    from ..config import REPORTS
+    pairs = []
+    for cid, t0, meta in db.q("select e.cid, e.t0, g.meta from entries e join gecko g on g.cid=e.cid where g.meta is not null"):
+        addr = ((json.loads(meta) or {}).get("platforms") or {}).get("ethereum")
+        if addr and addr.startswith("0x") and len(addr) == 42:
+            pairs.append((cid, addr.lower(), o2d(t0)))
+    if pairs:
+        with open(REPORTS / "csv" / "bq_pairs.csv", "w", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["cid", "token", "t0"]); w.writerows(pairs)
+        log("bq_pairs.csv written:", len(pairs), "ethereum tokens")
+    f = ROOT / "manual" / "bq_onchain.csv"
+    if f.exists():
+        n = 0
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            try:
+                cid = int(r["cid"])
+            except (KeyError, ValueError):
+                continue
+            row = {k: (float(v) if v not in ("", None) else None) for k, v in r.items() if k != "cid"}
+            db.x("insert or replace into extras values(?,?,?)", (cid, "onchain_eth", json.dumps(row))); db.mark("bq", cid); n += 1
+        db.commit(); log("imported manual BigQuery rows:", n)
+
+
 def run_bigquery(db, cl, budget, max_gb=900.0, force=False):
+    prepare_manual_bigquery(db)
     try:
         from google.cloud import bigquery
         from google.oauth2 import service_account
