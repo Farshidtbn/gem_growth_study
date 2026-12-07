@@ -129,8 +129,8 @@ def report(db, exec_only=False):
     T = P["target"]; H = horizon(T); out = []
     A = out.append
     A("# Gem-growth study report%s\n" % (" — EXECUTABLE subset (entry mcap >= $%s, volume >= $%s)" % ("{:,.0f}".format(P["exec_min_mcap"]), "{:,.0f}".format(P["exec_min_vol"])) if exec_only else ""))
-    A("Universe is point-in-time: a coin can only enter while it is already ranked in the CMC top 1000 (coins below rank 1000 are not observable; "
-      "including them only when they later rose into the top 1000 would inflate hit rates).\n")
+    A("Universe is point-in-time: a coin can only enter while it is already listed in the weekly CoinMarketCap snapshot (any rank the snapshot reaches; coins the snapshot never shows are not observable; "
+      "including coins only because they LATER rose into the ranking would inflate hit rates).\n")
     A("Suspect-data entries (single-day jump > %gx or peak > %g x) are %s: %d entries, e.g. %s.\n"
       % (P["glitch_jump"], P["glitch_peak"], "EXCLUDED" if P["exclude_glitch"] else "KEPT (set exclude_glitch=True in config to drop them)", len(sus),
          ", ".join(r["name"] for r in sorted(sus, key=lambda r: -r["L"].get("max_jump", 0))[:10]) or "–"))

@@ -7,17 +7,17 @@ from gem.config import DATA, REPORTS, key
 from gem.db import DB
 from gem.http import Client
 from gem.util import Budget, log, o2d, d2o
-from gem.collectors import cmc, coingecko, llama, exchanges, extras, onchain
+from gem.collectors import cmc, coingecko, llama, exchanges, extras, onchain, goldrush
 
 STAGES = ["snapshots", "prices", "entries", "gecko", "llama", "exchanges", "regime", "github", "goplus", "trends", "santiment",
-          "bigquery", "dune", "features", "report", "scan"]
+          "bigquery", "goldrush", "dune", "features", "report", "scan"]
 
 
 def run_stage(name, db, cl, bud, args):
     f = {"snapshots": cmc.run_snapshots, "prices": cmc.run_prices, "gecko": coingecko.run_gecko, "llama": llama.run_llama,
          "exchanges": exchanges.run_exchanges, "regime": extras.run_regime, "entries": lambda d, c, b: build.stage_entries(d),
          "github": extras.run_github, "goplus": extras.run_goplus, "trends": extras.run_trends, "santiment": extras.run_santiment,
-         "bigquery": lambda d, c, b: onchain.run_bigquery(d, c, b, force=args.force_bq), "dune": onchain.run_dune,
+         "bigquery": lambda d, c, b: onchain.run_bigquery(d, c, b, force=args.force_bq), "goldrush": goldrush.run_goldrush, "dune": onchain.run_dune,
          "features": lambda d, c, b: build.stage_features(d), "report": lambda d, c, b: (analyze.report(d), analyze.report(d, exec_only=True), True)[2],
          "scan": lambda d, c, b: (scan.run_scan(d), True)[1]}[name]
     log("=== stage", name)

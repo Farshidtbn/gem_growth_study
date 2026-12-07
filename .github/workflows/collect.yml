@@ -50,6 +50,7 @@ jobs:
           DUNE_QUERY_IDS: ${{ secrets.DUNE_QUERY_IDS }}
           GCP_SA_JSON: ${{ secrets.GCP_SA_JSON }}
           GCP_PROJECT: ${{ vars.GCP_PROJECT }}
+          GOLDRUSH_API_KEY: ${{ secrets.GOLDRUSH_API_KEY }}
           SANTIMENT_API_KEY: ${{ secrets.SANTIMENT_API_KEY }}
       - name: Run pipeline
         run: python run.py all --budget-hours ${{ github.event.inputs.budget || '5.0' }}

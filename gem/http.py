@@ -9,7 +9,7 @@ RATES = {"api.coinmarketcap.com": 0.9, "coinmarketcap.com": 1.5, "api.coingecko.
          "api.github.com": 0.75, "api.binance.com": 0.1, "fapi.binance.com": 0.1, "www.binance.com": 0.5,
          "www.okx.com": 0.25, "api.bybit.com": 0.25, "api.upbit.com": 0.15, "api.exchange.coinbase.com": 0.25,
          "community-api.coinmetrics.io": 0.6, "api.gopluslabs.io": 1.2, "api.dune.com": 1.0, "api.santiment.net": 1.0,
-         "api.alternative.me": 1.0, "api.geckoterminal.com": 2.2}
+         "api.alternative.me": 1.0, "api.geckoterminal.com": 2.2, "api.covalenthq.com": 0.3}
 
 
 class Client:

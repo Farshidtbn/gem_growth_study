@@ -17,7 +17,7 @@ MODEL_FEATS = ["ln_mcap", "ln_vol", "vol_mcap", "rank0", "ret_7", "ret_30", "ret
                "mcap_fdv", "pairs", "btc_ret_90", "btc_ret_365", "btc_dd", "btc_dom", "tot_g90", "fng", "stable_g90", "defi_tvl_g90",
                "cm_mvrv", "has_tvl", "ln_tvl", "tvl_g30", "ln_fees30", "mcap_tvl", "mcap_fees", "raised_ln", "n_rounds",
                "gh_commits_ln", "gh_commits90_ln", "gh_age", "has_repo", "is_token", "is_pow", "trends_mean", "trends_last",
-               "oc_holders_ln", "oc_top10", "oc_transfers30_ln", "oc_senders30_ln", "oc_age", "dune_holders", "dune_top10"] + list(SECTORS)
+               "oc_holders_ln", "oc_holders_g30", "oc_top10", "oc_transfers30_ln", "oc_senders30_ln", "oc_age", "dune_holders", "dune_top10"] + list(SECTORS)
 REPORT_ONLY = ["age_days", "run_up_first", "n_cex0"] + ["lst_" + k for k in LISTING_KEYS]
 NO_SCAN = {"age_days", "run_up_first"}
 
@@ -249,6 +249,8 @@ def features(D, cid, S, i):
         f["oc_holders_ln"] = math.log1p(oc.get("holders") or 0); f["oc_top10"] = oc.get("top10_share")
         f["oc_transfers30_ln"] = math.log1p(oc.get("transfers_30d") or 0); f["oc_senders30_ln"] = math.log1p(oc.get("senders_30d") or 0)
         f["oc_age"] = oc.get("token_age_days")
+        if oc.get("holders") and oc.get("holders_30d_ago"):
+            f["oc_holders_g30"] = oc["holders"] / oc["holders_30d_ago"] - 1
     du = ex.get("dune_holders")
     if du:
         f["dune_holders"] = math.log1p(du.get("holders") or 0); f["dune_top10"] = du.get("top10_share")
