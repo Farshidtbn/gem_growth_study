@@ -1,6 +1,6 @@
 # Gem-growth study report
 
-Universe is point-in-time: a coin can only enter while it is already ranked in the CMC top 1000 (coins below rank 1000 are not observable; including them only when they later rose into the top 1000 would inflate hit rates).
+Universe is point-in-time: a coin can only enter while it is already listed in the weekly CoinMarketCap snapshot (any rank the snapshot reaches; coins the snapshot never shows are not observable; including coins only because they LATER rose into the ranking would inflate hit rates).
 
 Suspect-data entries (single-day jump > 100x or peak > 100000 x) are KEPT (set exclude_glitch=True in config to drop them): 129 entries, e.g. Ekta, Doge Token, pumpBTC (Rehypothecated BTC), SquidGrow, Tethereum, Starname, Ethereum Dark, TrumpElon CannationX, Bitcoin Classic, PAC Protocol.
 
