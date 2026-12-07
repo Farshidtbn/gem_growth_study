@@ -8,31 +8,49 @@ from ..util import o2d, log
 BQ_SQL = (ROOT / "sql" / "bq_eth_token_t0.sql")
 
 
+MULTI = {"polygon-pos": "polygon", "arbitrum-one": "arbitrum", "optimistic-ethereum": "optimism", "avalanche": "avalanche"}
+
+
 def prepare_manual_bigquery(db):
-    """Keyless route: (1) write reports/csv/bq_pairs.csv (cid, token, t0) for the Colab notebook, (2) import manual/bq_onchain.csv
-    (the notebook's output, uploaded by the user to the repo) into the extras table."""
+    """Keyless route: (1) write reports/csv/bq_pairs.csv (Ethereum) and bq_pairs_multi.csv (Polygon/Arbitrum/Optimism/Avalanche) for the Colab notebooks,
+    (2) import manual/bq_onchain.csv and manual/bq_onchain_multi.csv (the notebooks' outputs, uploaded by the user) into the extras table."""
     import csv
     from ..config import REPORTS
-    pairs = []
+    eth, multi = [], []
     for cid, t0, meta in db.q("select e.cid, e.t0, g.meta from entries e join gecko g on g.cid=e.cid where g.meta is not null"):
-        addr = ((json.loads(meta) or {}).get("platforms") or {}).get("ethereum")
-        if addr and addr.startswith("0x") and len(addr) == 42:
-            pairs.append((cid, addr.lower(), o2d(t0)))
-    if pairs:
-        with open(REPORTS / "csv" / "bq_pairs.csv", "w", newline="") as fh:
-            w = csv.writer(fh); w.writerow(["cid", "token", "t0"]); w.writerows(pairs)
-        log("bq_pairs.csv written:", len(pairs), "ethereum tokens")
-    f = ROOT / "manual" / "bq_onchain.csv"
-    if f.exists():
+        pl = (json.loads(meta) or {}).get("platforms") or {}
+        a = pl.get("ethereum")
+        if a and a.startswith("0x") and len(a) == 42:
+            eth.append((cid, a.lower(), o2d(t0))); continue
+        for gp, name in MULTI.items():
+            a = pl.get(gp)
+            if a and a.startswith("0x") and len(a) == 42:
+                multi.append((cid, name, a.lower(), o2d(t0))); break
+    for fname, head, rows in (("bq_pairs.csv", ["cid", "token", "t0"], eth), ("bq_pairs_multi.csv", ["cid", "chain", "token", "t0"], multi)):
+        if rows:
+            with open(REPORTS / "csv" / fname, "w", newline="") as fh:
+                w = csv.writer(fh); w.writerow(head); w.writerows(rows)
+            log(fname, "written:", len(rows), "tokens")
+    for fname in ("bq_onchain.csv", "bq_onchain_multi.csv"):
+        f = ROOT / "manual" / fname
+        if not f.exists():
+            continue
         n = 0
         for r in csv.DictReader(open(f, encoding="utf-8")):
             try:
                 cid = int(r["cid"])
             except (KeyError, ValueError):
                 continue
-            row = {k: (float(v) if v not in ("", None) else None) for k, v in r.items() if k != "cid"}
+            row = {}
+            for k, v in r.items():
+                if k == "cid":
+                    continue
+                try:
+                    row[k] = float(v) if v not in ("", None) else None
+                except ValueError:
+                    pass                     # text columns (e.g. chain) are skipped
             db.x("insert or replace into extras values(?,?,?)", (cid, "onchain_eth", json.dumps(row))); db.mark("bq", cid); n += 1
-        db.commit(); log("imported manual BigQuery rows:", n)
+        db.commit(); log("imported", fname, n)
 
 
 def run_bigquery(db, cl, budget, max_gb=900.0, force=False):
