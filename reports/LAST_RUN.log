@@ -1,70 +1,3 @@
-12:10:14 snapshot 2023-02-05 995
-12:10:32 snapshot 2023-03-05 995
-12:10:50 snapshot 2023-04-02 995
-12:11:08 snapshot 2023-04-30 995
-12:11:26 snapshot 2023-05-28 993
-12:11:46 snapshot 2023-06-25 991
-12:12:05 snapshot 2023-07-23 1188
-12:12:24 snapshot 2023-08-20 992
-12:12:42 snapshot 2023-09-17 992
-12:13:00 snapshot 2023-10-15 992
-12:13:20 snapshot 2023-11-12 993
-12:13:38 snapshot 2023-12-10 995
-12:13:56 snapshot 2024-01-07 994
-12:14:15 snapshot 2024-02-04 995
-12:14:33 snapshot 2024-03-03 995
-12:14:51 snapshot 2024-03-31 993
-12:15:10 snapshot 2024-04-28 994
-12:15:28 snapshot 2024-05-26 993
-12:15:46 snapshot 2024-06-23 993
-12:16:04 snapshot 2024-07-21 993
-12:16:22 snapshot 2024-08-18 993
-12:16:40 snapshot 2024-09-15 996
-12:16:58 snapshot 2024-10-13 993
-12:17:16 snapshot 2024-11-10 995
-12:17:34 snapshot 2024-12-08 996
-12:17:52 snapshot 2025-01-05 996
-12:18:10 snapshot 2025-02-02 996
-12:18:28 snapshot 2025-03-02 996
-12:18:46 snapshot 2025-03-30 996
-12:19:04 snapshot 2025-04-27 998
-12:19:22 snapshot 2025-05-25 996
-12:19:40 snapshot 2025-06-22 997
-12:19:58 snapshot 2025-07-20 997
-12:20:16 snapshot 2025-08-17 998
-12:20:34 snapshot 2025-09-14 998
-12:20:52 snapshot 2025-10-12 997
-12:21:10 snapshot 2025-11-09 999
-12:21:28 snapshot 2025-12-07 999
-12:21:46 snapshot 2026-01-04 999
-12:22:04 snapshot 2026-02-01 999
-12:22:22 snapshot 2026-03-01 999
-12:22:40 snapshot 2026-03-29 999
-12:22:58 snapshot 2026-04-26 999
-12:23:16 snapshot 2026-05-24 998
-12:23:34 snapshot 2026-06-21 998
-12:23:52 snapshot 2026-07-19 999
-12:24:10 snapshot 2026-08-16 999
-12:24:28 snapshot 2026-09-13 999
-12:24:46 snapshot 2026-10-11 999
-12:25:04 snapshot 2026-11-08 999
-12:25:18 === stage prices
-12:25:18 === stage entries
-12:25:23 entries: 5170 of 6979 coins
-12:25:23 === stage gecko
-12:25:23 HTTP 401 api.coingecko.com retry in 3
-12:25:26 HTTP 401 api.coingecko.com retry in 6
-12:25:33 HTTP 401 api.coingecko.com retry in 12
-12:25:45 HTTP 401 api.coingecko.com retry in 24
-12:26:09 HTTP 401 api.coingecko.com retry in 48
-12:26:57 HTTP 401 api.coingecko.com retry in 96
-12:28:33 giving up https://api.coingecko.com/api/v3/coins/list
-12:28:33 === stage llama
-12:28:44 === stage exchanges
-12:28:44 === stage regime
-12:28:44 === stage github
-12:28:44 === stage goplus
-12:28:44 === stage trends
 12:28:44 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
 12:28:44 === stage santiment
 12:28:44 === stage bigquery
@@ -398,3 +331,70 @@
 22:51:51 === stage scan
 22:52:04 scan candidates: 414
 22:52:04 ALL STAGES COMPLETE
+04:59:21 HTTP 401 min-api.cryptocompare.com retry in 3
+04:59:24 HTTP 401 min-api.cryptocompare.com retry in 6
+04:59:30 HTTP 401 min-api.cryptocompare.com retry in 12
+04:59:42 HTTP 401 min-api.cryptocompare.com retry in 24
+05:00:06 HTTP 401 min-api.cryptocompare.com retry in 48
+05:00:54 HTTP 401 min-api.cryptocompare.com retry in 96
+05:02:30 giving up https://min-api.cryptocompare.com/data/v2/histoday
+05:02:32 HTTP 451 api.binance.com retry in 3
+05:02:35 HTTP 451 api.binance.com retry in 6
+05:02:41 HTTP 451 api.binance.com retry in 12
+05:02:53 HTTP 451 api.binance.com retry in 24
+05:03:17 HTTP 451 api.binance.com retry in 48
+05:04:05 HTTP 451 api.binance.com retry in 96
+05:05:41 giving up https://api.binance.com/api/v3/exchangeInfo
+05:05:41 HTTP 451 fapi.binance.com retry in 3
+05:05:44 HTTP 451 fapi.binance.com retry in 6
+05:05:50 HTTP 451 fapi.binance.com retry in 12
+05:06:02 HTTP 451 fapi.binance.com retry in 24
+05:06:26 HTTP 451 fapi.binance.com retry in 48
+05:07:14 HTTP 451 fapi.binance.com retry in 96
+05:08:50 giving up https://fapi.binance.com/fapi/v1/exchangeInfo
+05:08:51 HTTP 403 api.bybit.com retry in 3
+05:08:54 HTTP 403 api.bybit.com retry in 6
+05:09:00 HTTP 403 api.bybit.com retry in 12
+05:09:12 HTTP 403 api.bybit.com retry in 24
+05:09:36 HTTP 403 api.bybit.com retry in 48
+05:10:24 HTTP 403 api.bybit.com retry in 96
+05:12:00 giving up https://api.bybit.com/v5/market/instruments-info
+05:12:01 === stage snapshots
+05:12:05 snapshot 2026-12-06 999
+05:12:46 STAGE FAILED snapshots OverflowError('Python int too large to convert to SQLite INTEGER')
+05:12:47 === stage prices
+05:12:47 === stage entries
+05:12:58 entries: 5809 of 6979 coins
+05:12:58 === stage gecko
+05:12:59 HTTP 401 api.coingecko.com retry in 3
+05:13:02 HTTP 401 api.coingecko.com retry in 6
+05:13:08 HTTP 401 api.coingecko.com retry in 12
+05:13:20 HTTP 401 api.coingecko.com retry in 24
+05:13:44 HTTP 401 api.coingecko.com retry in 48
+05:14:32 HTTP 401 api.coingecko.com retry in 96
+05:16:08 giving up https://api.coingecko.com/api/v3/coins/list
+05:16:08 === stage llama
+05:16:08 === stage exchanges
+05:16:08 === stage regime
+05:16:08 === stage github
+05:16:08 === stage goplus
+05:16:08 === stage trends
+05:16:08 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
+05:16:08 === stage santiment
+05:16:08 === stage bigquery
+05:16:08 bq_pairs.csv written: 1042 tokens
+05:16:08 bq_pairs_multi.csv written: 72 tokens
+05:16:09 BigQuery not configured (no GCP_SA_JSON and no keyless credentials); skipping
+05:16:09 === stage dune
+05:16:09 Dune not configured; skipping
+05:16:09 === stage features
+05:16:19 features 1000
+05:16:21 features 2000
+05:16:22 features 3000
+05:16:24 features 4000
+05:16:25 features 5000
+05:16:26 === stage report
+05:16:34 wrote /home/runner/work/gem_growth_study/gem_growth_study/reports/REPORT.md
+05:16:35 === stage scan
+05:16:51 scan candidates: 407
+05:16:51 ALL STAGES COMPLETE
