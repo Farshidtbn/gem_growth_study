@@ -1,71 +1,3 @@
-10:02:07 HTTP 401 api.github.com retry in 6
-10:02:13 HTTP 401 api.github.com retry in 12
-10:02:25 HTTP 401 api.github.com retry in 24
-10:02:49 HTTP 401 api.github.com retry in 48
-10:03:37 HTTP 401 api.github.com retry in 96
-10:05:13 giving up https://api.github.com/repos/bze-alphateam/bzedge
-10:05:13 HTTP 401 api.github.com retry in 3
-10:05:16 HTTP 401 api.github.com retry in 6
-10:05:22 HTTP 401 api.github.com retry in 12
-10:05:34 HTTP 401 api.github.com retry in 24
-10:05:58 HTTP 401 api.github.com retry in 48
-10:06:47 HTTP 401 api.github.com retry in 96
-10:08:23 giving up https://api.github.com/repos/YcashFoundation/ycash
-10:08:23 github 350 / 2247
-10:08:23 HTTP 401 api.github.com retry in 3
-10:08:26 HTTP 401 api.github.com retry in 6
-10:08:32 HTTP 401 api.github.com retry in 12
-10:08:44 HTTP 401 api.github.com retry in 24
-10:09:08 HTTP 401 api.github.com retry in 48
-10:09:56 HTTP 401 api.github.com retry in 96
-10:11:32 giving up https://api.github.com/repos/klaytn/klaytn
-10:11:32 HTTP 401 api.github.com retry in 3
-10:11:35 HTTP 401 api.github.com retry in 6
-10:11:41 HTTP 401 api.github.com retry in 12
-10:11:53 HTTP 401 api.github.com retry in 24
-10:12:17 HTTP 401 api.github.com retry in 48
-10:13:05 HTTP 401 api.github.com retry in 96
-10:14:41 giving up https://api.github.com/repos/Ecomi-Ecosystem/tge-contract
-10:14:42 HTTP 401 api.github.com retry in 3
-10:14:45 HTTP 401 api.github.com retry in 6
-10:14:51 HTTP 401 api.github.com retry in 12
-10:15:03 HTTP 401 api.github.com retry in 24
-10:15:27 HTTP 401 api.github.com retry in 48
-10:16:15 HTTP 401 api.github.com retry in 96
-10:17:51 giving up https://api.github.com/repos/RockX-SG/stake
-10:17:52 HTTP 401 api.github.com retry in 3
-10:17:55 HTTP 401 api.github.com retry in 6
-10:18:01 HTTP 401 api.github.com retry in 12
-10:18:13 HTTP 401 api.github.com retry in 24
-10:18:37 HTTP 401 api.github.com retry in 48
-10:19:25 HTTP 401 api.github.com retry in 96
-10:21:01 giving up https://api.github.com/repos/gcbfinancetech/gcb-smart-contracts
-10:21:01 github 1550 / 2247
-10:21:01 === stage goplus
-10:21:01 === stage trends
-10:21:01 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
-10:21:01 === stage santiment
-10:21:01 === stage bigquery
-10:21:02 GCP_SA_JSON missing; skipping BigQuery
-10:21:02 === stage dune
-10:21:02 Dune not configured; skipping
-10:21:02 === stage features
-10:21:12 features 1000
-10:21:14 features 2000
-10:21:16 features 3000
-10:21:17 features 4000
-10:21:19 features 5000
-10:21:20 === stage report
-10:21:29 wrote /home/runner/work/gem_growth_study/gem_growth_study/reports/REPORT.md
-10:21:31 === stage scan
-10:21:49 scan candidates: 414
-10:21:49 ALL STAGES COMPLETE
-11:29:51 HTTP 401 min-api.cryptocompare.com retry in 3
-11:29:54 HTTP 401 min-api.cryptocompare.com retry in 6
-11:30:00 HTTP 401 min-api.cryptocompare.com retry in 12
-11:30:12 HTTP 401 min-api.cryptocompare.com retry in 24
-11:30:36 HTTP 401 min-api.cryptocompare.com retry in 48
-11:31:24 HTTP 401 min-api.cryptocompare.com retry in 96
 11:33:00 giving up https://min-api.cryptocompare.com/data/v2/histoday
 11:33:00 HTTP 451 api.binance.com retry in 3
 11:33:03 HTTP 451 api.binance.com retry in 6
@@ -398,3 +330,71 @@
 14:16:45 === stage scan
 14:16:56 scan candidates: 407
 14:16:56 ALL STAGES COMPLETE
+16:01:35 HTTP 401 min-api.cryptocompare.com retry in 3
+16:01:38 HTTP 401 min-api.cryptocompare.com retry in 6
+16:01:44 HTTP 401 min-api.cryptocompare.com retry in 12
+16:01:56 HTTP 401 min-api.cryptocompare.com retry in 24
+16:02:20 HTTP 401 min-api.cryptocompare.com retry in 48
+16:03:08 HTTP 401 min-api.cryptocompare.com retry in 96
+16:04:44 giving up https://min-api.cryptocompare.com/data/v2/histoday
+16:04:47 HTTP 451 api.binance.com retry in 3
+16:04:50 HTTP 451 api.binance.com retry in 6
+16:04:56 HTTP 451 api.binance.com retry in 12
+16:05:08 HTTP 451 api.binance.com retry in 24
+16:05:32 HTTP 451 api.binance.com retry in 48
+16:06:20 HTTP 451 api.binance.com retry in 96
+16:07:56 giving up https://api.binance.com/api/v3/exchangeInfo
+16:07:56 HTTP 451 fapi.binance.com retry in 3
+16:07:59 HTTP 451 fapi.binance.com retry in 6
+16:08:05 HTTP 451 fapi.binance.com retry in 12
+16:08:17 HTTP 451 fapi.binance.com retry in 24
+16:08:41 HTTP 451 fapi.binance.com retry in 48
+16:09:29 HTTP 451 fapi.binance.com retry in 96
+16:11:05 giving up https://fapi.binance.com/fapi/v1/exchangeInfo
+16:11:06 HTTP 403 api.bybit.com retry in 3
+16:11:09 HTTP 403 api.bybit.com retry in 6
+16:11:15 HTTP 403 api.bybit.com retry in 12
+16:11:27 HTTP 403 api.bybit.com retry in 24
+16:11:51 HTTP 403 api.bybit.com retry in 48
+16:12:39 HTTP 403 api.bybit.com retry in 96
+16:14:15 giving up https://api.bybit.com/v5/market/instruments-info
+16:14:17 === stage snapshots
+16:14:57 STAGE FAILED snapshots OverflowError('Python int too large to convert to SQLite INTEGER')
+16:14:58 === stage prices
+16:14:58 === stage entries
+16:15:10 entries: 5809 of 6979 coins
+16:15:10 === stage gecko
+16:15:12 HTTP 401 api.coingecko.com retry in 3
+16:15:16 HTTP 401 api.coingecko.com retry in 6
+16:15:22 HTTP 401 api.coingecko.com retry in 12
+16:15:34 HTTP 401 api.coingecko.com retry in 24
+16:15:59 HTTP 401 api.coingecko.com retry in 48
+16:16:47 HTTP 401 api.coingecko.com retry in 96
+16:18:23 giving up https://api.coingecko.com/api/v3/coins/list
+16:18:23 === stage llama
+16:18:24 === stage exchanges
+16:18:24 === stage regime
+16:18:24 === stage github
+16:18:24 === stage goplus
+16:18:24 === stage trends
+16:18:24 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
+16:18:24 === stage santiment
+16:18:24 === stage bigquery
+16:18:24 bq_pairs.csv written: 1042 tokens
+16:18:24 bq_pairs_multi.csv written: 72 tokens
+16:18:25 BigQuery not configured (no GCP_SA_JSON and no keyless credentials); skipping
+16:18:25 === stage goldrush
+16:18:25 GOLDRUSH_API_KEY missing; skipping GoldRush
+16:18:25 === stage dune
+16:18:25 Dune not configured; skipping
+16:18:25 === stage features
+16:18:36 features 1000
+16:18:37 features 2000
+16:18:39 features 3000
+16:18:41 features 4000
+16:18:43 features 5000
+16:18:44 === stage report
+16:18:53 wrote /home/runner/work/gem_growth_study/gem_growth_study/reports/REPORT.md
+16:18:55 === stage scan
+16:19:12 scan candidates: 407
+16:19:13 ALL STAGES COMPLETE
