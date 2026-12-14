@@ -1,71 +1,3 @@
-13:08:50 === stage dune
-13:08:50 Dune not configured; skipping
-13:08:50 === stage features
-13:08:59 features 1000
-13:09:00 features 2000
-13:09:01 features 3000
-13:09:03 features 4000
-13:09:04 features 5000
-13:09:05 === stage report
-13:09:11 wrote /home/runner/work/gem_growth_study/gem_growth_study/reports/REPORT.md
-13:09:12 === stage scan
-13:09:25 scan candidates: 407
-13:09:25 ALL STAGES COMPLETE
-13:59:44 HTTP 401 min-api.cryptocompare.com retry in 3
-13:59:47 HTTP 401 min-api.cryptocompare.com retry in 6
-13:59:53 HTTP 401 min-api.cryptocompare.com retry in 12
-14:00:05 HTTP 401 min-api.cryptocompare.com retry in 24
-14:00:29 HTTP 401 min-api.cryptocompare.com retry in 48
-14:01:17 HTTP 401 min-api.cryptocompare.com retry in 96
-14:02:53 giving up https://min-api.cryptocompare.com/data/v2/histoday
-14:02:54 HTTP 451 api.binance.com retry in 3
-14:02:57 HTTP 451 api.binance.com retry in 6
-14:03:03 HTTP 451 api.binance.com retry in 12
-14:03:15 HTTP 451 api.binance.com retry in 24
-14:03:39 HTTP 451 api.binance.com retry in 48
-14:04:27 HTTP 451 api.binance.com retry in 96
-14:06:03 giving up https://api.binance.com/api/v3/exchangeInfo
-14:06:03 HTTP 451 fapi.binance.com retry in 3
-14:06:06 HTTP 451 fapi.binance.com retry in 6
-14:06:12 HTTP 451 fapi.binance.com retry in 12
-14:06:24 HTTP 451 fapi.binance.com retry in 24
-14:06:48 HTTP 451 fapi.binance.com retry in 48
-14:07:36 HTTP 451 fapi.binance.com retry in 96
-14:09:12 giving up https://fapi.binance.com/fapi/v1/exchangeInfo
-14:09:13 HTTP 403 api.bybit.com retry in 3
-14:09:16 HTTP 403 api.bybit.com retry in 6
-14:09:22 HTTP 403 api.bybit.com retry in 12
-14:09:34 HTTP 403 api.bybit.com retry in 24
-14:09:58 HTTP 403 api.bybit.com retry in 48
-14:10:46 HTTP 403 api.bybit.com retry in 96
-14:12:22 giving up https://api.bybit.com/v5/market/instruments-info
-14:12:23 === stage snapshots
-14:13:04 STAGE FAILED snapshots OverflowError('Python int too large to convert to SQLite INTEGER')
-14:13:04 === stage prices
-14:13:04 === stage entries
-14:13:13 entries: 5809 of 6979 coins
-14:13:13 === stage gecko
-14:13:13 HTTP 401 api.coingecko.com retry in 3
-14:13:16 HTTP 401 api.coingecko.com retry in 6
-14:13:23 HTTP 401 api.coingecko.com retry in 12
-14:13:35 HTTP 401 api.coingecko.com retry in 24
-14:13:59 HTTP 401 api.coingecko.com retry in 48
-14:14:47 HTTP 401 api.coingecko.com retry in 96
-14:16:23 giving up https://api.coingecko.com/api/v3/coins/list
-14:16:23 === stage llama
-14:16:25 === stage exchanges
-14:16:25 === stage regime
-14:16:25 === stage github
-14:16:25 === stage goplus
-14:16:25 === stage trends
-14:16:25 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
-14:16:25 === stage santiment
-14:16:25 === stage bigquery
-14:16:25 bq_pairs.csv written: 1042 tokens
-14:16:25 bq_pairs_multi.csv written: 72 tokens
-14:16:26 BigQuery not configured (no GCP_SA_JSON and no keyless credentials); skipping
-14:16:26 === stage goldrush
-14:16:26 GOLDRUSH_API_KEY missing; skipping GoldRush
 14:16:26 === stage dune
 14:16:26 Dune not configured; skipping
 14:16:26 === stage features
@@ -398,3 +330,71 @@
 17:35:53 === stage scan
 17:36:05 scan candidates: 407
 17:36:06 ALL STAGES COMPLETE
+19:35:41 HTTP 401 min-api.cryptocompare.com retry in 3
+19:35:44 HTTP 401 min-api.cryptocompare.com retry in 6
+19:35:50 HTTP 401 min-api.cryptocompare.com retry in 12
+19:36:02 HTTP 401 min-api.cryptocompare.com retry in 24
+19:36:26 HTTP 401 min-api.cryptocompare.com retry in 48
+19:37:14 HTTP 401 min-api.cryptocompare.com retry in 96
+19:38:50 giving up https://min-api.cryptocompare.com/data/v2/histoday
+19:38:50 HTTP 451 api.binance.com retry in 3
+19:38:53 HTTP 451 api.binance.com retry in 6
+19:38:59 HTTP 451 api.binance.com retry in 12
+19:39:11 HTTP 451 api.binance.com retry in 24
+19:39:35 HTTP 451 api.binance.com retry in 48
+19:40:23 HTTP 451 api.binance.com retry in 96
+19:41:59 giving up https://api.binance.com/api/v3/exchangeInfo
+19:41:59 HTTP 451 fapi.binance.com retry in 3
+19:42:02 HTTP 451 fapi.binance.com retry in 6
+19:42:08 HTTP 451 fapi.binance.com retry in 12
+19:42:20 HTTP 451 fapi.binance.com retry in 24
+19:42:44 HTTP 451 fapi.binance.com retry in 48
+19:43:32 HTTP 451 fapi.binance.com retry in 96
+19:45:08 giving up https://fapi.binance.com/fapi/v1/exchangeInfo
+19:45:09 HTTP 403 api.bybit.com retry in 3
+19:45:12 HTTP 403 api.bybit.com retry in 6
+19:45:18 HTTP 403 api.bybit.com retry in 12
+19:45:30 HTTP 403 api.bybit.com retry in 24
+19:45:54 HTTP 403 api.bybit.com retry in 48
+19:46:42 HTTP 403 api.bybit.com retry in 96
+19:48:18 giving up https://api.bybit.com/v5/market/instruments-info
+19:48:19 === stage snapshots
+19:49:04 STAGE FAILED snapshots OverflowError('Python int too large to convert to SQLite INTEGER')
+19:49:05 === stage prices
+19:49:05 === stage entries
+19:49:17 entries: 5809 of 6979 coins
+19:49:17 === stage gecko
+19:49:17 HTTP 401 api.coingecko.com retry in 3
+19:49:20 HTTP 401 api.coingecko.com retry in 6
+19:49:26 HTTP 401 api.coingecko.com retry in 12
+19:49:38 HTTP 401 api.coingecko.com retry in 24
+19:50:03 HTTP 401 api.coingecko.com retry in 48
+19:50:51 HTTP 401 api.coingecko.com retry in 96
+19:52:27 giving up https://api.coingecko.com/api/v3/coins/list
+19:52:27 === stage llama
+19:52:28 === stage exchanges
+19:52:28 === stage regime
+19:52:28 === stage github
+19:52:28 === stage goplus
+19:52:28 === stage trends
+19:52:28 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
+19:52:28 === stage santiment
+19:52:28 === stage bigquery
+19:52:28 bq_pairs.csv written: 1042 tokens
+19:52:28 bq_pairs_multi.csv written: 72 tokens
+19:52:28 BigQuery not configured (no GCP_SA_JSON and no keyless credentials); skipping
+19:52:28 === stage goldrush
+19:52:28 GOLDRUSH_API_KEY missing; skipping GoldRush
+19:52:28 === stage dune
+19:52:28 Dune not configured; skipping
+19:52:28 === stage features
+19:52:39 features 1000
+19:52:40 features 2000
+19:52:42 features 3000
+19:52:44 features 4000
+19:52:45 features 5000
+19:52:46 === stage report
+19:52:54 wrote /home/runner/work/gem_growth_study/gem_growth_study/reports/REPORT.md
+19:52:56 === stage scan
+19:53:11 scan candidates: 393
+19:53:12 ALL STAGES COMPLETE
