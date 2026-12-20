@@ -1,50 +1,3 @@
-19:41:59 HTTP 451 fapi.binance.com retry in 3
-19:42:02 HTTP 451 fapi.binance.com retry in 6
-19:42:08 HTTP 451 fapi.binance.com retry in 12
-19:42:20 HTTP 451 fapi.binance.com retry in 24
-19:42:44 HTTP 451 fapi.binance.com retry in 48
-19:43:32 HTTP 451 fapi.binance.com retry in 96
-19:45:08 giving up https://fapi.binance.com/fapi/v1/exchangeInfo
-19:45:09 HTTP 403 api.bybit.com retry in 3
-19:45:12 HTTP 403 api.bybit.com retry in 6
-19:45:18 HTTP 403 api.bybit.com retry in 12
-19:45:30 HTTP 403 api.bybit.com retry in 24
-19:45:54 HTTP 403 api.bybit.com retry in 48
-19:46:42 HTTP 403 api.bybit.com retry in 96
-19:48:18 giving up https://api.bybit.com/v5/market/instruments-info
-19:48:19 === stage snapshots
-19:49:04 STAGE FAILED snapshots OverflowError('Python int too large to convert to SQLite INTEGER')
-19:49:05 === stage prices
-19:49:05 === stage entries
-19:49:17 entries: 5809 of 6979 coins
-19:49:17 === stage gecko
-19:49:17 HTTP 401 api.coingecko.com retry in 3
-19:49:20 HTTP 401 api.coingecko.com retry in 6
-19:49:26 HTTP 401 api.coingecko.com retry in 12
-19:49:38 HTTP 401 api.coingecko.com retry in 24
-19:50:03 HTTP 401 api.coingecko.com retry in 48
-19:50:51 HTTP 401 api.coingecko.com retry in 96
-19:52:27 giving up https://api.coingecko.com/api/v3/coins/list
-19:52:27 === stage llama
-19:52:28 === stage exchanges
-19:52:28 === stage regime
-19:52:28 === stage github
-19:52:28 === stage goplus
-19:52:28 === stage trends
-19:52:28 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
-19:52:28 === stage santiment
-19:52:28 === stage bigquery
-19:52:28 bq_pairs.csv written: 1042 tokens
-19:52:28 bq_pairs_multi.csv written: 72 tokens
-19:52:28 BigQuery not configured (no GCP_SA_JSON and no keyless credentials); skipping
-19:52:28 === stage goldrush
-19:52:28 GOLDRUSH_API_KEY missing; skipping GoldRush
-19:52:28 === stage dune
-19:52:28 Dune not configured; skipping
-19:52:28 === stage features
-19:52:39 features 1000
-19:52:40 features 2000
-19:52:42 features 3000
 19:52:44 features 4000
 19:52:45 features 5000
 19:52:46 === stage report
@@ -398,3 +351,50 @@
 09:13:47 === stage scan
 09:13:58 scan candidates: 393
 09:13:58 ALL STAGES COMPLETE
+09:04:01 HTTP 401 min-api.cryptocompare.com retry in 3
+09:04:04 HTTP 401 min-api.cryptocompare.com retry in 6
+09:04:10 HTTP 401 min-api.cryptocompare.com retry in 12
+09:04:22 HTTP 401 min-api.cryptocompare.com retry in 24
+09:04:46 HTTP 401 min-api.cryptocompare.com retry in 48
+09:05:34 HTTP 401 min-api.cryptocompare.com retry in 96
+09:07:10 giving up https://min-api.cryptocompare.com/data/v2/histoday
+09:07:15 === stage snapshots
+09:07:57 STAGE FAILED snapshots OverflowError('Python int too large to convert to SQLite INTEGER')
+09:07:57 === stage prices
+09:07:57 === stage entries
+09:08:07 entries: 5809 of 6979 coins
+09:08:07 === stage gecko
+09:08:07 HTTP 401 api.coingecko.com retry in 3
+09:08:10 HTTP 401 api.coingecko.com retry in 6
+09:08:17 HTTP 401 api.coingecko.com retry in 12
+09:08:30 HTTP 401 api.coingecko.com retry in 24
+09:08:54 HTTP 401 api.coingecko.com retry in 48
+09:09:42 HTTP 401 api.coingecko.com retry in 96
+09:11:18 giving up https://api.coingecko.com/api/v3/coins/list
+09:11:18 === stage llama
+09:11:18 === stage exchanges
+09:11:18 === stage regime
+09:11:18 === stage github
+09:11:18 === stage goplus
+09:11:18 === stage trends
+09:11:18 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
+09:11:18 === stage santiment
+09:11:18 === stage bigquery
+09:11:18 bq_pairs.csv written: 1042 tokens
+09:11:18 bq_pairs_multi.csv written: 72 tokens
+09:11:19 BigQuery not configured (no GCP_SA_JSON and no keyless credentials); skipping
+09:11:19 === stage goldrush
+09:11:19 GOLDRUSH_API_KEY missing; skipping GoldRush
+09:11:19 === stage dune
+09:11:19 Dune not configured; skipping
+09:11:19 === stage features
+09:11:27 features 1000
+09:11:28 features 2000
+09:11:30 features 3000
+09:11:31 features 4000
+09:11:33 features 5000
+09:11:34 === stage report
+09:11:40 wrote /home/runner/work/gem_growth_study/gem_growth_study/reports/REPORT.md
+09:11:41 === stage scan
+09:11:55 scan candidates: 393
+09:11:55 ALL STAGES COMPLETE
