@@ -1,10 +1,10 @@
-# Progress (2026-12-20 09:11 UTC)
+# Progress (2026-12-21 10:28 UTC)
 
 | item | count |
 |---|---|
-| snapshots (weeks done) | 712 |
-| snapshot rows | 2191360 |
-| avg coins per weekly snapshot | 3077.8 |
+| snapshots (weeks done) | 713 |
+| snapshot rows | 2192359 |
+| avg coins per weekly snapshot | 3074.8 |
 | coins seen | 6979 |
 | coins with price history done | 6979 |
 | coins with daily price blobs | 4563 |
