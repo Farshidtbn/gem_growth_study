@@ -54,7 +54,19 @@ def check(db, cl):
         except Exception as e:
             n, bad = 0, bad + 1; print("FAIL", name, repr(e)[:100]); continue
         print(("OK  " if n else "FAIL"), name, n); bad += (not n)
-    print("keys present:", {k: bool(key(k)) for k in ("COINGECKO_API_KEY", "CRYPTOCOMPARE_API_KEY", "GITHUB_TOKEN", "GH_PAT", "DUNE_API_KEY", "GCP_SA_JSON", "SANTIMENT_API_KEY")})
+    pj = key("PINAX_JWT")
+    if pj:
+        import requests
+        probes = [("Pinax EVM holders", "https://api.pinax.network/v1/evm/holders", dict(network="mainnet", contract="0xdac17f958d2ee523a2206206994597c13d831ec7", limit=3)),
+                  ("Pinax EVM pool OHLC", "https://api.pinax.network/v1/evm/pools/ohlc", dict(network="mainnet", pool="0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640", interval="1d", limit=3)),
+                  ("Pinax SVM holders", "https://api.pinax.network/v1/svm/holders", dict(network="solana", mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", limit=3))]
+        for name, url, prm in probes:
+            try:
+                r = requests.get(url, params=prm, headers={"Authorization": "Bearer " + pj}, timeout=60)
+                print(("OK  " if r.status_code == 200 else "FAIL"), name, r.status_code, r.text[:300].replace("\n", " "))
+            except Exception as e:
+                print("FAIL", name, repr(e)[:100])
+    print("keys present:", {k: bool(key(k)) for k in ("COINGECKO_API_KEY", "CRYPTOCOMPARE_API_KEY", "GITHUB_TOKEN", "GH_PAT", "DUNE_API_KEY", "GCP_SA_JSON", "SANTIMENT_API_KEY", "GOLDRUSH_API_KEY", "PINAX_JWT")})
     print("Send me the FAIL lines and I will adapt the collector.")
 
 

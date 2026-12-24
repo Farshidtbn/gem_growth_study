@@ -21,6 +21,8 @@ create table if not exists regime(day integer, k text, v real, primary key(day,k
 create table if not exists extras(cid integer, k text, v text, primary key(cid,k));
 create table if not exists dex_pools(day integer, net text, pool text, base text, name text, created text, price real, liq real,
   fdv real, mcap real, vol24 real, tx24 integer, buyers24 integer, kind text, primary key(day,net,pool,kind));
+create table if not exists dex_holders(day integer, net text, token text, holders integer, top1 real, top10 real, lp_count integer,
+  honeypot integer, buy_tax real, sell_tax real, mintable integer, owner_pct real, creator_pct real, primary key(day,net,token));
 create table if not exists dex_ohlcv(net text, pool text, upd integer, blob blob, primary key(net,pool));
 create table if not exists entries(cid integer primary key, t0 integer, era text, macro text, feats text, labels text);
 """

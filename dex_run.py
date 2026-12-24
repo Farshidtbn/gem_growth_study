@@ -15,13 +15,18 @@ def export(db):
         with gzip.open(out / ("pools_%s.csv.gz" % o2d(d)), "wt", newline="") as fh:
             w = csv.writer(fh); w.writerow(["day", "net", "pool", "base_token", "name", "created", "price", "liq", "fdv", "mcap", "vol24", "tx24", "buyers24", "kind"])
             w.writerows([(o2d(r[0]),) + r[1:] for r in rows])
-    log("exported", len(rows), "rows")
+    hrows = db.q("select * from dex_holders where day=?", (d,))
+    if hrows:
+        with gzip.open(out / ("holders_%s.csv.gz" % o2d(d)), "wt", newline="") as fh:
+            w = csv.writer(fh); w.writerow(["day", "net", "token", "holders", "top1_pct", "top10_pct", "lp_holders", "honeypot", "buy_tax", "sell_tax", "mintable", "owner_pct", "creator_pct"])
+            w.writerows([(o2d(r[0]),) + r[1:] for r in hrows])
+    log("exported", len(rows), "pool rows and", len(hrows), "holder rows")
 
 
 def stats(db):
     q = lambda s: db.q(s)[0][0]
     print("snapshot days:", q("select count(distinct day) from dex_pools"), "| pool rows:", q("select count(*) from dex_pools"),
-          "| distinct pools:", q("select count(*) from (select distinct net,pool from dex_pools)"), "| pools with OHLCV:", q("select count(*) from dex_ohlcv"))
+          "| distinct pools:", q("select count(*) from (select distinct net,pool from dex_pools)"), "| pools with OHLCV:", q("select count(*) from dex_ohlcv"), "| holder rows:", q("select count(*) from dex_holders"))
     for r in db.q("select net, count(distinct pool) from dex_pools group by net order by 2 desc limit 12"):
         print("  ", r[0], r[1])
 
@@ -32,6 +37,8 @@ def main():
     try:
         if a.cmd in ("daily", "snapshot"):
             dex.run_dex_snapshot(db, cl, bud)
+        if a.cmd in ("daily", "holders"):
+            dex.run_dex_holders(db, cl, bud)
         if a.cmd in ("daily", "ohlcv"):
             dex.run_dex_ohlcv(db, cl, bud)
         if a.cmd in ("daily", "export"):
