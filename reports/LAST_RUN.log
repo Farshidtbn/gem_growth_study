@@ -1,71 +1,3 @@
-09:33:29 HTTP 451 api.binance.com retry in 6
-09:33:35 HTTP 451 api.binance.com retry in 12
-09:33:47 HTTP 451 api.binance.com retry in 24
-09:34:11 HTTP 451 api.binance.com retry in 48
-09:34:59 HTTP 451 api.binance.com retry in 96
-09:36:35 giving up https://api.binance.com/api/v3/exchangeInfo
-09:36:35 HTTP 451 fapi.binance.com retry in 3
-09:36:38 HTTP 451 fapi.binance.com retry in 6
-09:36:44 HTTP 451 fapi.binance.com retry in 12
-09:36:56 HTTP 451 fapi.binance.com retry in 24
-09:37:20 HTTP 451 fapi.binance.com retry in 48
-09:38:08 HTTP 451 fapi.binance.com retry in 96
-09:39:44 giving up https://fapi.binance.com/fapi/v1/exchangeInfo
-09:39:44 HTTP 403 api.bybit.com retry in 3
-09:39:47 HTTP 403 api.bybit.com retry in 6
-09:39:53 HTTP 403 api.bybit.com retry in 12
-09:40:05 HTTP 403 api.bybit.com retry in 24
-09:40:29 HTTP 403 api.bybit.com retry in 48
-09:41:17 HTTP 403 api.bybit.com retry in 96
-09:42:53 giving up https://api.bybit.com/v5/market/instruments-info
-09:42:57 === stage snapshots
-09:43:37 STAGE FAILED snapshots OverflowError('Python int too large to convert to SQLite INTEGER')
-09:43:38 === stage prices
-09:43:38 === stage entries
-09:43:49 entries: 5809 of 6979 coins
-09:43:50 === stage gecko
-09:43:50 HTTP 401 api.coingecko.com retry in 3
-09:43:53 HTTP 401 api.coingecko.com retry in 6
-09:43:59 HTTP 401 api.coingecko.com retry in 12
-09:44:11 HTTP 401 api.coingecko.com retry in 24
-09:44:35 HTTP 401 api.coingecko.com retry in 48
-09:45:23 HTTP 401 api.coingecko.com retry in 96
-09:46:59 giving up https://api.coingecko.com/api/v3/coins/list
-09:47:00 === stage llama
-09:47:00 === stage exchanges
-09:47:00 === stage regime
-09:47:00 === stage github
-09:47:00 === stage goplus
-09:47:00 === stage trends
-09:47:00 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
-09:47:00 === stage santiment
-09:47:00 === stage bigquery
-09:47:00 bq_pairs.csv written: 1042 tokens
-09:47:00 bq_pairs_multi.csv written: 72 tokens
-09:47:01 BigQuery not configured (no GCP_SA_JSON and no keyless credentials); skipping
-09:47:01 === stage goldrush
-09:47:01 GOLDRUSH_API_KEY missing; skipping GoldRush
-09:47:01 === stage dune
-09:47:01 Dune not configured; skipping
-09:47:01 === stage features
-09:47:11 features 1000
-09:47:12 features 2000
-09:47:14 features 3000
-09:47:16 features 4000
-09:47:17 features 5000
-09:47:18 === stage report
-09:47:26 wrote /home/runner/work/gem_growth_study/gem_growth_study/reports/REPORT.md
-09:47:27 === stage scan
-09:47:39 scan candidates: 0
-09:47:39 ALL STAGES COMPLETE
-09:53:45 HTTP 401 min-api.cryptocompare.com retry in 3
-09:53:48 HTTP 401 min-api.cryptocompare.com retry in 6
-09:53:54 HTTP 401 min-api.cryptocompare.com retry in 12
-09:54:06 HTTP 401 min-api.cryptocompare.com retry in 24
-09:54:30 HTTP 401 min-api.cryptocompare.com retry in 48
-09:55:18 HTTP 401 min-api.cryptocompare.com retry in 96
-09:56:54 giving up https://min-api.cryptocompare.com/data/v2/histoday
-09:56:56 HTTP 451 api.binance.com retry in 3
 09:56:59 HTTP 451 api.binance.com retry in 6
 09:57:05 HTTP 451 api.binance.com retry in 12
 09:57:17 HTTP 451 api.binance.com retry in 24
@@ -398,3 +330,71 @@
 10:35:56 === stage scan
 10:36:09 scan candidates: 0
 10:36:10 ALL STAGES COMPLETE
+10:46:27 HTTP 401 min-api.cryptocompare.com retry in 3
+10:46:30 HTTP 401 min-api.cryptocompare.com retry in 6
+10:46:36 HTTP 401 min-api.cryptocompare.com retry in 12
+10:46:48 HTTP 401 min-api.cryptocompare.com retry in 24
+10:47:12 HTTP 401 min-api.cryptocompare.com retry in 48
+10:48:00 HTTP 401 min-api.cryptocompare.com retry in 96
+10:49:36 giving up https://min-api.cryptocompare.com/data/v2/histoday
+10:49:36 HTTP 451 api.binance.com retry in 3
+10:49:39 HTTP 451 api.binance.com retry in 6
+10:49:45 HTTP 451 api.binance.com retry in 12
+10:49:57 HTTP 451 api.binance.com retry in 24
+10:50:21 HTTP 451 api.binance.com retry in 48
+10:51:09 HTTP 451 api.binance.com retry in 96
+10:52:45 giving up https://api.binance.com/api/v3/exchangeInfo
+10:52:45 HTTP 451 fapi.binance.com retry in 3
+10:52:48 HTTP 451 fapi.binance.com retry in 6
+10:52:54 HTTP 451 fapi.binance.com retry in 12
+10:53:06 HTTP 451 fapi.binance.com retry in 24
+10:53:30 HTTP 451 fapi.binance.com retry in 48
+10:54:18 HTTP 451 fapi.binance.com retry in 96
+10:55:54 giving up https://fapi.binance.com/fapi/v1/exchangeInfo
+10:55:55 HTTP 403 api.bybit.com retry in 3
+10:55:58 HTTP 403 api.bybit.com retry in 6
+10:56:04 HTTP 403 api.bybit.com retry in 12
+10:56:16 HTTP 403 api.bybit.com retry in 24
+10:56:40 HTTP 403 api.bybit.com retry in 48
+10:57:28 HTTP 403 api.bybit.com retry in 96
+10:59:04 giving up https://api.bybit.com/v5/market/instruments-info
+10:59:06 === stage snapshots
+10:59:47 STAGE FAILED snapshots OverflowError('Python int too large to convert to SQLite INTEGER')
+10:59:47 === stage prices
+10:59:47 === stage entries
+11:00:00 entries: 5809 of 6979 coins
+11:00:00 === stage gecko
+11:00:01 HTTP 401 api.coingecko.com retry in 3
+11:00:11 HTTP 401 api.coingecko.com retry in 6
+11:00:22 HTTP 401 api.coingecko.com retry in 12
+11:00:34 HTTP 401 api.coingecko.com retry in 24
+11:00:58 HTTP 401 api.coingecko.com retry in 48
+11:01:46 HTTP 401 api.coingecko.com retry in 96
+11:03:22 giving up https://api.coingecko.com/api/v3/coins/list
+11:03:22 === stage llama
+11:03:25 === stage exchanges
+11:03:25 === stage regime
+11:03:25 === stage github
+11:03:25 === stage goplus
+11:03:25 === stage trends
+11:03:25 trends disabled (set ENABLE_TRENDS=1 to enable; Google rate-limits it heavily)
+11:03:25 === stage santiment
+11:03:25 === stage bigquery
+11:03:25 bq_pairs.csv written: 1042 tokens
+11:03:25 bq_pairs_multi.csv written: 72 tokens
+11:03:26 BigQuery not configured (no GCP_SA_JSON and no keyless credentials); skipping
+11:03:26 === stage goldrush
+11:03:26 GOLDRUSH_API_KEY missing; skipping GoldRush
+11:03:26 === stage dune
+11:03:26 Dune not configured; skipping
+11:03:26 === stage features
+11:03:37 features 1000
+11:03:38 features 2000
+11:03:40 features 3000
+11:03:42 features 4000
+11:03:44 features 5000
+11:03:45 === stage report
+11:03:55 wrote /home/runner/work/gem_growth_study/gem_growth_study/reports/REPORT.md
+11:03:57 === stage scan
+11:04:09 scan candidates: 0
+11:04:10 ALL STAGES COMPLETE
